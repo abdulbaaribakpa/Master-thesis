@@ -1,0 +1,28 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={First stage: distant-market-access instrument and market access},
+label={tab:first_stage},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={The dependent variable is log market access, $\ln MA_{it}$. The excluded regressor is the 100 km distant-market-access instrument, defined as log market access to destinations more than 100 km from the district capital. Columns correspond to the same weighting and fixed-effects structure as the baseline and control-function specifications. Each first stage is estimated on the exact PPML estimation sample used by the corresponding column. District-clustered standard errors are in parentheses. First-stage F reports the cluster-robust Wald statistic on the excluded instrument.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{4}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.1em},
+hline{10}={1-4}{solid, black, 0.1em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) & (3) \\
+Distant MA IV (100 km) & \num{0.729}*** & \num{0.889}*** & \num{0.868}*** \\
+& (\num{0.115}) & (\num{0.113}) & (\num{0.122}) \\
+Observations & \num{2247} & \num{2247} & \num{2160} \\
+First-stage F & 1292.6 & 2026.4 & 1589.7 \\
+District FE & Yes & Yes & Yes \\
+Year FE & Yes & Yes & No \\
+Region x Year FE & No & No & Yes \\
+Baseline-forest weights & No & Yes & Yes \\
+\end{talltblr}
+\end{table}

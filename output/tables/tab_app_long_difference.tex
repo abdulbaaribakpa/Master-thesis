@@ -1,0 +1,27 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lccc}
+\toprule
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} \\
+   & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS (Distance)} & \multicolumn{1}{c}{2SLS (Recentered)} \\
+   \midrule
+   \emph{Variables}\\
+   $\Delta$ Log market access  & 0.281        & 0.366        & -3.23\\   
+                               & (0.357)      & (0.669)      & (2.75)\\   
+   $\Delta$ Log population     & -2.05$^{**}$ & -2.07$^{**}$ & -1.41\\   
+                               & (1.02)       & (1.02)       & (1.53)\\   
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations                & 107          & 107          & 107\\  
+   R$^2$                       & 0.038        & 0.036        & 0.066\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Heteroskedasticity-robust (HC1) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: log(1 + cumulative forest loss in ha over 2001--2021). Cross-sectional long difference with heteroskedasticity-robust (HC1) standard errors. Distance IV: 2001--2021 change in log distant MA (100\,km buffer). Recentered IV: 2001--2021 change in the Borusyak--Hull instrument. $\Delta$ log population measured 2001--2020. First-stage statistics from fixest: distance = 45.2; recentered = 1.6.}}%
+}%
+\endgroup

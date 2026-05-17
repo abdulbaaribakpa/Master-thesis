@@ -1,0 +1,25 @@
+\begin{table}
+\centering
+\caption{Future Market-Access Placebo Checks}
+\label{tab:app_placebo_future_ma}
+\centering
+\small
+\begin{tabular}[t]{lccc}
+\toprule
+  & Forest loss share & Fertilizer & Pesticide\\
+\midrule
+Future $\Delta$ log MA, 2010--2021 & -0.029 &  & \\
+ & (0.039) &  & \\
+Future $\Delta$ log MA, next period &  & -0.047 & -0.025\\
+ &  & (0.032) & (0.028)\\
+\midrule
+Num.Obs. & 107 & 278 & 278\\
+R2 & 0.009 & 0.752 & 0.728\\
+Baseline MA control & Yes &  & \\
+District FE &  & Yes & Yes\\
+Year FE &  & Yes & Yes\\
+\bottomrule
+\multicolumn{4}{p{0.92\linewidth}}{\raggedright \footnotesize \rule{0pt}{1em}* p $<$ 0.1, ** p $<$ 0.05, *** p $<$ 0.01}\\
+\multicolumn{4}{p{0.92\linewidth}}{\raggedright \footnotesize \rule{0pt}{1em}Column 1 reports a cross-sectional placebo for forest loss. The dependent variable is cumulative forest loss from 2001 to 2010 divided by baseline forest cover in 2000. The placebo regressor is future log market-access growth from 2010 to 2021. The forest-loss specification controls for log market access in 2001. Columns 2 and 3 report panel placebo tests for the input-use mechanism. The dependent variables are district-wave shares of sampled GSPS households using fertilizer or pesticide. For these columns, the placebo regressor is the subsequent change in log market access after each survey wave: 2010 outcomes are paired with 2010--2014 growth, 2014 outcomes with 2014--2018 growth, and 2018 outcomes with 2018--2021 growth. Input-use specifications include district and wave fixed effects, with standard errors clustered by district. The forest-loss specification uses heteroskedasticity-robust standard errors and excludes districts with zero baseline forest cover.}\\
+\end{tabular}
+\end{table}

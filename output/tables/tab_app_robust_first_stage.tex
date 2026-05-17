@@ -1,0 +1,21 @@
+\begin{table}
+\centering
+\caption{Appendix: First-stage results for alternative IV designs}
+\label{tab:app_robust_first_stage}
+\centering
+\begin{tabular}[t]{lccc}
+\toprule
+  & 100 km & 150 km & Recentered IV\\
+\midrule
+Instrument & 0.889*** & 0.985*** & 1.274***\\
+ & (0.113) & (0.139) & (0.108)\\
+\midrule
+Num.Obs. & 2247 & 2247 & 2247\\
+R2 & 0.993 & 0.992 & 0.995\\
+First-stage F & 2026.4 & 1558.1 & 3392.7\\
+Within R2 & 0.489 & 0.424 & 0.616\\
+\bottomrule
+\multicolumn{4}{p{0.92\linewidth}}{\raggedright \rule{0pt}{1em}* p $<$ 0.1, ** p $<$ 0.05, *** p $<$ 0.01}\\
+\multicolumn{4}{p{0.92\linewidth}}{\raggedright \rule{0pt}{1em}Dependent variable: log bilateral market access. All columns use district and year fixed effects, baseline-forest weights, and district-clustered standard errors. The 100 km and 150 km instruments are log distant-market-access measures excluding destinations within the indicated radius; the recentered IV is realized log market access net of its expected value under reshuffled road-project completion years. First-stage F is the cluster-robust Wald statistic on the excluded instrument.}\\
+\end{tabular}
+\end{table}

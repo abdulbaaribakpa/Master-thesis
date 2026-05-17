@@ -1,0 +1,29 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Control-function PPML: endogeneity-corrected elasticity},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Outcome is annual forest loss in hectares. All columns are estimated by PPML with district-clustered standard errors in parentheses. $\hat v_{it}$ is the residual from the corresponding first-stage regression of log market access on the 100 km distant-market-access instrument. Under the control-function approach, a statistically significant coefficient on $\hat v_{it}$ indicates that the component of market access not explained by the instrument remains correlated with unobserved determinants of forest loss. Columns correspond to the same weighting and fixed-effects structure as in the baseline PPML specifications.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{6}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.1em},
+hline{12}={1-4}{solid, black, 0.1em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) & (3) \\
+$\ln MA_{it}$ & \num{-0.557}*** & \num{-0.379}*** & \num{-0.286}** \\
+& (\num{0.128}) & (\num{0.133}) & (\num{0.122}) \\
+$\hat v_{it}$ & \num{0.431}** & \num{0.255} & \num{0.210} \\
+& (\num{0.185}) & (\num{0.181}) & (\num{0.164}) \\
+Observations & \num{2247} & \num{2247} & \num{2160} \\
+First-stage F & 1340.0 & 2026.4 & 1646.0 \\
+District FE & Yes & Yes & Yes \\
+Year FE & Yes & Yes & No \\
+Region x Year FE & No & No & Yes \\
+Baseline-forest weights & No & Yes & Yes \\
+\end{talltblr}
+\end{table}

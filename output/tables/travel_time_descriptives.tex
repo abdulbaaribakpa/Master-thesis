@@ -1,0 +1,19 @@
+\begin{table}[H]
+  \centering
+  \begin{threeparttable}
+  \caption{Descriptive Statistics: Bilateral Travel Times (Minutes)}
+  \label{tab:travel_time_desc}
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    Year & Mean & SD & Min & P25 & Median & P75 & Max \\
+    \midrule
+    2001 & 391.1 & 202.9 & 8.4 & 228.4 & 375.9 & 541.6 & 1037.1 \\
+    2011 & 351.2 & 183.9 & 8.4 & 202.9 & 332.6 & 487.4 & 896.5 \\
+    2021 & 333.6 & 171.1 & 8.4 & 196.6 & 319.6 & 456.4 & 889.0 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item \textit{Notes:} Each cell summarizes the distribution of 11,990 bilateral district-pair travel times (110 origins $\times$ 109 destinations) in the indicated year. Travel times are computed using Dijkstra's shortest-path algorithm on the OSM road network with year-varying edge weights. P25, Median, and P75 denote the 25th, 50th, and 75th percentiles.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

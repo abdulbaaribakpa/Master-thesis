@@ -1,0 +1,30 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lcccccc}
+\toprule
+   & \multicolumn{2}{c}{\textit{2001--2007}} & \multicolumn{2}{c}{\textit{2008--2016}} & \multicolumn{2}{c}{\textit{2016--2021}} \\
+   \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} & \multicolumn{1}{c}{(5)} & \multicolumn{1}{c}{(6)} \\
+   & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS} & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS} & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS} \\
+   \midrule
+   \emph{Variables}\\
+   Log market access    & 0.962$^{***}$ & -0.864 & -0.680$^{*}$ & -1.23$^{***}$ & 0.123   & 0.289$^{***}$\\   
+                        & (0.149)       & (1.41) & (0.368)      & (0.371)       & (0.075) & (0.095)\\   
+   \midrule 
+    \emph{Fixed-effects}\\
+   District and year FE & Yes           & Yes    & Yes          & Yes           & Yes     & Yes\\  
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations         & 732           & 732    & 902          & 902           & 588     & 588\\  
+   R$^2$                & 0.916         & 0.915  & 0.905        & 0.905         & 0.982   & 0.982\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Clustered (district) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: log(1 + forest loss in ha). District and year fixed effects within each sub-period. The distance IV uses a 100\,km capital-to-capital exclusion buffer. First-stage statistics from fixest: 2001--07 = 3.2; 2008--16 = 7.2; 2016--21 = 27.9.}}%
+}%
+\endgroup

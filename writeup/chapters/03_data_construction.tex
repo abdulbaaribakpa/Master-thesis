@@ -1,0 +1,172 @@
+% !TeX root = ../main_article.tex
+% Section: Data Construction
+% Sources → Sample construction → Variable definitions → Summary statistics
+
+This section describes the construction of the data used in the estimation. The data is a  panel covering 110 Ghanian districts from 2001 to 2021 that combines satellite based forest loss measures with a road network measure of market access.
+
+%% ============================================================
+\subsection{Study Area and Administrative Units}
+\label{sec:study_area}
+%% ============================================================
+
+The unit of observation is a district--year. I define districts using IPUMS International's spatially harmonized boundaries for Ghana's year 2000 second level administrative units. I use these harmonized boundaries rather than contemporaneous official boundaries because Ghana's district boundaries were redrawn repeatedly during the sample period: the number of districts rose from 110 in 2000 to more than 260 by 2019. Holding the year 2000 geography fixed therefore preserves a consistent panel and prevents changes in administrative boundaries from mechanically changing the unit of observation.
+
+The travel time calculations in \Cref{sec:roads} require one representative network node for each district. I use district capitals for this purpose, taking their coordinates from the World Bank Ghana District Capitals shapefile \citep{worldbank_ghana_district_capitals_2017}. These points anchor the origin and destination of each bilateral shortest path calculation.
+
+
+%% ============================================================
+\subsection{Road Network and Travel Times}
+\label{sec:roads}
+%% ============================================================
+
+The empirical strategy requires annual travel times between every pair of districts. I construct these travel times by combining a digitized road network with data on government road upgrading projects. The procedure has three steps: I assemble a baseline road network, assign travel speeds that vary by road type and upgrade year, and compute shortest path travel times between district capitals for each year from 2001 to 2021.
+
+% ------------------------------------------------------------------
+\subsubsection*{Baseline Road Network}
+\label{subsec:roads_baseline}
+% ------------------------------------------------------------------
+
+The baseline road network comes from the Ghana OpenStreetMap extract distributed by Geofabrik \citep{osm_geofabrik_ghana_2026}. I extract all road segments in Ghana classified under the OSM highway hierarchy as trunk, primary, secondary, or tertiary, excluding residential roads. Each segment carries attributes for road class and, where available, surface type and posted speed limit.
+
+I assign a base speed to each highway class reflecting typical uncongested conditions: 80~km/h for trunk roads, 65~km/h for primary roads, 60~km/h for secondary roads, and 45~km/h for tertiary roads, following the Ghana Driver's Guide \citep{ghana_drivers_guide_2022}. I then adjust these base speeds by a surface quality factor. Paved surfaces receive a factor of~1.0; improved unpaved surfaces receive~0.6; rough surfaces receive~0.3; unknown non-missing surface tags receive~0.5; and missing surface tags receive~1.0, which is the baseline assumption for main roads without OSM surface information.\footnote{I classify asphalt, paved, concrete, paving stones and metal as paved; unpaved, gravel, and compacted as improved unpaved; and dirt, ground, sand, and wood as rough.} The final speed for each segment is:
+\begin{equation}
+v_e =
+\begin{cases}
+\min(\text{speed}_{\text{base}}, \text{speed}_{\text{posted}}) \times f_{\text{surface}},
+& \text{if posted speed is observed},\\
+\text{speed}_{\text{base}} \times f_{\text{surface}},
+& \text{otherwise}.
+\end{cases}
+\label{eq:segment_speed}
+\end{equation}
+
+where $\text{speed}_{\text{base}}$ is the hierarchy-based speed,
+$\text{speed}_{\text{posted}}$ is the OSM speed limit when available, and
+$f_{\text{surface}} \in \{0.3,\,0.5,\,0.6,\,1.0\}$ is the surface factor.
+Thus, when no posted speed limit is available, the segment speed is based on the
+road hierarchy and then adjusted for surface quality.
+
+
+
+% ------------------------------------------------------------------
+\subsubsection*{Road Upgrades and Speed Degradation}
+\label{subsec:roads_upgrades}
+% ------------------------------------------------------------------
+
+Between 2001 and 2021, the Government of Ghana upgraded approximately 2,224~km of roads, covering roughly 15\% of the network used in this study. I digitize these upgrade corridors as polylines using project descriptions from Ministry of Roads and Highways annual reports, State of the Nation addresses, and budget statements. Each corridor carries a completion year and a project type: upgrading (unpaved to paved), graveling (earth to gravel), rehabilitation (deteriorated paved to restored), resealing (worn paved to resealed), or dualisation (single to dual carriageway). To match upgrades to the network, I overlay each corridor on the OSM road graph and tag every corresponding segment. \Cref{tab:road_upgrade_summary} summarizes the digitized road upgrade projects by completion period and project type.
+
+
+A key measurement challenge is that OSM records the road network close to its end of period condition, while the empirical analysis requires annual travel times from 2001 to 2021. If an upgraded road appears in OSM as paved or rehabilitated, using the OSM speed directly in earlier years would overstate pre-upgrade road quality. I therefore use OSM primarily for road geometry and end of period road classification, and reconstruct historical travel times by degrading speeds on upgraded segments before their completion year.
+
+For each digitized upgrade corridor, I match the project to the OSM road graph and tag the corresponding road segments. Before the recorded completion year, tagged segments receive a lower speed factor that reflects their pre-upgrade condition; from the completion year onward, they receive the post-upgrade factor. Non-upgraded segments keep the same speed in all years. This procedure holds the road geometry fixed and lets annual travel times vary only through project-induced changes in road quality. This restriction fits the setting because the trunk, primary, secondary, and tertiary roads used in the analysis were already part of the pre-period road system; the relevant variation over 2001--2021 comes from upgrading existing corridors and improving travel speeds along them.
+
+\Cref{tab:degradation_factors} reports the pre- and post-upgrade speed factors. The factors capture relative travel speed differences across road conditions rather than exact engineering speeds. For example, an ``upgrading'' project from unpaved to paved receives a pre-upgrade factor of~0.50 and a post-upgrade factor of~1.00, so travel speeds double on the matched segment after completion. A ``graveling'' project receives a smaller pre-upgrade factor because earth roads are substantially slower than gravel roads.
+
+\begin{table}[H]
+  \centering
+  \begin{threeparttable}
+  \caption{Pre-Upgrade Speed Degradation Factors by Project Type}
+  \label{tab:degradation_factors}
+  \begin{tabular}{@{}llcc@{}}
+    \toprule
+    Project type    & Description                        & Pre-upgrade  & Post-upgrade \\
+                    &                                    & $f_{\text{surface}}$ & $f_{\text{surface}}$ \\
+    \midrule
+    Upgrading       & Unpaved $\to$ paved                & 0.50 & 1.00 \\
+    Graveling       & Earth $\to$ gravel                 & 0.20 & 0.50 \\
+    Rehabilitation  & Deteriorated paved $\to$ restored  & 0.50 & 1.00 \\
+    Resealing       & Worn paved $\to$ resealed          & 0.75 & 1.00 \\
+    Dualisation     & Single $\to$ dual carriageway      & 0.80 & 1.00 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item \textit{Notes:} Each factor is multiplied by the hierarchy based speed to obtain the travel speed on that segment. Pre-upgrade factors for upgrading and rehabilitation follow the unpaved to paved cost ratio in \citet{ARAUJO2025103559}. The graveling factor reflects the earth to gravel cost ratio from the same source. Resealing and dualisation factors are interpolated between good paved (1.0) and deteriorated paved (0.50) conditions.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+The year-varying travel time on segment~$e$ in year~$t$ is therefore:
+\begin{equation}
+  \label{eq:year_varying_time}
+  t_{e,t} =
+  \begin{cases}
+    \ell_e \,/\, \bigl(\text{speed}_{\text{base}} \times f_{\text{pre}}\bigr) & \text{if } t < \text{end\_year}_e, \\[4pt]
+    \ell_e \,/\, \bigl(\text{speed}_{\text{base}} \times f_{\text{post}}\bigr) & \text{if } t \geq \text{end\_year}_e,
+  \end{cases}
+\end{equation}
+where $f_{\text{pre}}$ and $f_{\text{post}}$ are the surface factors from \Cref{tab:degradation_factors}. Non upgraded segments carry the same travel time in all years.
+
+% ------------------------------------------------------------------
+\subsubsection*{Bilateral Travel Times}
+\label{subsec:travel_times}
+% ------------------------------------------------------------------
+
+I compute bilateral travel times between all 110 district capitals using Dijkstra's shortest path algorithm on the road network graph. I convert the road segments into an undirected spatial network, where nodes are segment endpoints and edge weights are travel times in minutes. The set of road links is held fixed across years. For each year, I update only the travel time weight on each link using \eqref{eq:year_varying_time}, so changes in bilateral travel times come from road speed changes rather than changes in the network topology.
+
+The output is a balanced panel of $110 \times 109 = 11{,}990$ bilateral travel times for each year from 2001 to 2021. I exclude self pairs (a district's travel time to itself is zero by definition). Mean bilateral travel time fell from 391 minutes in 2001 to 334 minutes in 2021, a decline of approximately 15\%, driven entirely by the speed improvements on upgraded segments. \Cref{tab:travel_time_desc} in the appendix reports the full distribution of the changes in travel times.
+
+% ------------------------------------------------------------------
+\subsubsection*{Market Access}
+\label{subsec:market_access}
+% ------------------------------------------------------------------
+
+I measure market access for district~$i$ in year~$t$ using the standard gravity based measure derived in \Cref{sec:equilibrium}:
+\begin{equation}
+  \label{eq:ma_empirical}
+  MA_{it} = \sum_{j \neq i} \frac{Pop_j}{\tau_{ijt}^{\;\theta}},
+\end{equation}
+where $Pop_j$ is the population of district~$j$, $\tau_{ijt}$ is the bilateral travel time between district capitals $i$ and $j$ in year $t$ (constructed in \Cref{subsec:travel_times}), and $\theta$ governs how steeply access declines with travel time. I set $\theta=5$, the median value base on \citet{head_mayer_2014_gravity} meta analysis of estimates in the trade literature. 
+
+A concern with time varying population weights is that population may itself respond to road improvements, introducing a mechanical correlation between market access and local economic conditions. To ensure that all within district variation in market access comes from changes in travel times alone, I hold population fixed at its 2000 level. The 2000 population predates the start of the panel by one year, so these population weights are predetermined relative to the road upgrades.
+
+\Cref{fig:ma_overview} combines a map of the change in market access between 2001 and 2021 with the cross district distribution of market access in 2001, 2011, and 2021. The largest gains in market access are concentrated around upgraded corridors. Mean market access increased from 0.0991 in 2001 to 0.106 in 2021, an increase of approximately 7\%. 
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.58\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{ma_change_map.png}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.38\textwidth}
+    \centering
+    \input{../output/tables/ma_descriptives_bare.tex}
+  \end{minipage}
+  \caption{Market access variation across districts.}
+  \label{fig:ma_overview}
+  \vspace{2mm}
+  \begin{minipage}{0.96\textwidth}
+    \footnotesize\singlespacing
+    \textit{Notes:} The left panel maps the change in log market access, $\Delta \log MA_i$, between 2001 and 2021, using $\theta = 5$ and population fixed at 2000 levels. Grey lines show the baseline road network; blue lines indicate upgraded road segments. Darker shading indicates larger increases. The right panel reports the cross district distribution of $MA_{it}$ across 110 districts in 2001, 2011, and 2021. P25, Median, and P75 denote the 25th, 50th, and 75th percentiles.
+  \end{minipage}
+\end{figure}
+
+
+%% ============================================================
+\subsection{Deforestation}
+\label{sec:deforestation}
+%% ============================================================
+
+I measure deforestation using the \citet{Hansen2013} Global Forest Change dataset (version~1.11), which provides 30m resolution maps of annual tree-cover loss worldwide. The dataset defines a baseline forest mask as all pixels with canopy cover of at least 30\% in the year 2000, and records the year in which each pixel was first detected as lost. I sum all loss pixels within each district boundary for each year $t$, convert pixel counts to hectares, and obtain a panel of annual forest loss for all 110 districts from 2001 to 2021. Three districts have zero baseline forest cover in 2000 and are dropped from the analytical sample, leaving 107 districts.
+
+\Cref{fig:forest_loss_overview} combines a map of cumulative forest loss with the cross district distribution of cumulative loss from 2001 to 2021. \Cref{tab:loss_desc} in the appendix reports the distribution of annual loss and baseline forest cover across districts.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.53\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{forest_loss_map.png}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{0.44\textwidth}
+    \centering
+    \input{../output/tables/forest_loss_descriptives_bare.tex}
+  \end{minipage}
+  \caption{Forest loss across districts.}
+  \label{fig:forest_loss_overview}
+  \vspace{2mm}
+  \begin{minipage}{0.96\textwidth}
+    \footnotesize\singlespacing
+    \textit{Notes:} The left panel maps cumulative forest loss from 2001 to 2021 in hectares. Grey lines show the baseline road network; blue lines indicate upgraded road segments. Reddish shading indicates larger cumulative loss. The right panel reports the cross-district distribution of cumulative forest loss across 110 districts. Mean, P25, Median, P75, P90, and Max are in hectares.
+  \end{minipage}
+\end{figure}

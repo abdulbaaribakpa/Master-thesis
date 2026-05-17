@@ -1,0 +1,28 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lcccc}
+\toprule
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} \\
+   & \multicolumn{1}{c}{Fertilizer} & \multicolumn{1}{c}{Pesticide} & \multicolumn{1}{c}{Purch.\ Seed} & \multicolumn{1}{c}{Tractor} \\
+   \midrule
+   \emph{Variables}\\
+   Lagged log(Market Access) & 0.036   & 0.036$^{*}$ & 0.040   & -0.019\\   
+                             & (0.027) & (0.020)     & (0.033) & (0.026)\\   
+   \midrule 
+    \emph{Fixed-effects}\\
+   Household and wave FE     & Yes     & Yes         & Yes     & Yes\\  
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations              & 7,348   & 7,348       & 7,348   & 7,348\\  
+   R$^2$                     & 0.520   & 0.553       & 0.429   & 0.686\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Clustered (district) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: binary indicator equal to one if the household used the input in the survey wave. Linear probability model with household and survey-wave fixed effects. Market access is the district-level log bilateral market access lagged by two years (2008, 2012, and 2016 for survey waves 2010, 2014, and 2018). Standard errors clustered at the district level. Sample: agricultural households from the Ghana Socioeconomic Panel Survey (GSPS); split households excluded.}}%
+}%
+\endgroup

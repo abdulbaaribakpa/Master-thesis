@@ -1,0 +1,111 @@
+DIST2000,IPUM2000,ADMIN_NAME,eco_zone
+1001,010001,Wa,Guinea savanna
+1002,010002,Nadawli,Guinea savanna
+1003,010003,Sissala,Guinea savanna
+1004,010004,Jirapa-Lambussie,Guinea savanna
+1005,010005,Lawra,Guinea savanna
+101,001001,Jomoro,Wet evergreen
+102,001002,Nzema East,Wet evergreen
+103,001003,Ahanta West,Wet evergreen
+104,001004,Shama-Ahanta East,Coastal savanna
+105,001005,Mpohor-Wassa East,Moist evergreen
+106,001006,Wassa West,Wet evergreen
+107,001007,Wassa Amenfi,Decidous forest
+108,001008,Aowin-Suaman,Moist evergreen
+109,001009,Juabeso-Bia,Decidous forest
+110,001010,Sefwi Wiawso,Decidous forest
+111,001011,Bibiani-Anhwiaso-Bekwai,Decidous forest
+201,002001,Komenda-Edina-Eguafo-Abirem,Coastal savanna
+202,002002,Cape Coast,Coastal savanna
+203,002003,Abura-Asebu-Kwamankese,Decidous forest
+204,002004,Mfantsiman,Coastal savanna
+205,002005,Gomoa,Coastal savanna
+206,002006,Awutu-Efutu-Senya,Coastal savanna
+207,002007,Agona,Decidous forest
+208,002008,Asikuma-Odoben-Brakwa,Decidous forest
+209,002009,Ajumako-Enyan-Essiam,Decidous forest
+210,002010,Assin,Decidous forest
+211,002011,Twifu-Heman-Lower Denkyira,Decidous forest
+212,002012,Upper Denkyira,Decidous forest
+301,003001,Accra,Coastal savanna
+302,003002,Ga,Coastal savanna
+303,003003,Tema,Coastal savanna
+304,003004,Dangme West,Coastal savanna
+305,003005,Dangme East,Coastal savanna
+401,004001,South Tongu,Coastal savanna
+402,004002,Keta,Coastal savanna
+403,004003,Ketu,Coastal savanna
+404,004004,Akatsi,Coastal savanna
+405,004005,North Tongu,Coastal savanna
+406,004006,Ho,Decidous forest
+407,004007,Kpandu,Decidous forest
+408,004008,Hohoe,Decidous forest
+409,004009,Jasikan,Decidous forest
+410,004010,Kadjebi,Decidous forest
+411,004011,Nkwanta,Guinea savanna
+412,004012,Krachi,Guinea savanna
+501,005001,Birim North,Decidous forest
+502,005002,Birim South,Decidous forest
+503,005003,West Akim,Decidous forest
+504,005004,Kwaebibirem,Decidous forest
+505,005005,Suhum-Kraboa-Coaltar,Decidous forest
+506,005006,East Akim,Decidous forest
+507,005007,Fanteakwa,Decidous forest
+508,005008,New Juaben-Koforidua,Decidous forest
+509,005009,Akwapim South,Decidous forest
+510,005010,Akwapim North,Decidous forest
+511,005011,Yilo Krobo,Decidous forest
+512,005012,Manya Krobo,Decidous forest
+513,005013,Asuogyaman,Decidous forest
+514,005014,Afram Plains,Transitional zone
+515,005015,Kwahu South,Decidous forest
+601,006001,Atwima,Decidous forest
+602,006002,Amansie West,Decidous forest
+603,006003,Amansie East,Decidous forest
+604,006004,Adansi West,Decidous forest
+605,006005,Adansi East,Decidous forest
+606,006006,Ashanti Akim South,Decidous forest
+607,006007,Ashanti Akim North,Decidous forest
+608,006008,Ejisu-Juaben,Decidous forest
+609,006009,Bosomtwi-Atwima-Kwawoma,Decidous forest
+610,006010,Kumasi,Decidous forest
+611,006011,Kwabre,Decidous forest
+612,006012,Afigya Sekyere,Decidous forest
+613,006013,Sekyere East,Transitional zone
+614,006014,Sekyere West,Transitional zone
+615,006015,Ejura-Sekyedumase,Transitional zone
+616,006016,Offinso,Decidous forest
+617,006017,Ahafo Ano South,Decidous forest
+618,006018,Ahafo Ano North,Decidous forest
+701,007001,Asunafo,Decidous forest
+702,007002,Asutifi,Decidous forest
+703,007003,Tano,Decidous forest
+704,007004,Sunyani,Decidous forest
+705,007005,Dormaa,Decidous forest
+706,007006,Jaman,Transitional zone
+707,007007,Berekum,Decidous forest
+708,007008,Wenchi,Transitional zone
+709,007009,Techiman,Transitional zone
+710,007010,Nkoranza,Transitional zone
+711,007011,Kintampo,Guinea savanna
+712,007012,Atebubu,Transitional zone
+713,007013,Sene,Transitional zone
+801,008001,Bole,Guinea savanna
+802,008002,West Gonja,Guinea savanna
+803,008003,East Gonja,Guinea savanna
+804,008004,Nanumba,Guinea savanna
+805,008005,Zabzugu-Tatale,Guinea savanna
+806,008006,Chereponi-Saboba,Guinea savanna
+807,008007,Yendi,Guinea savanna
+808,008008,Gushiegu-Karaga,Guinea savanna
+809,008009,Savelugu-Nanton,Guinea savanna
+810,008010,Tamale,Guinea savanna
+811,008011,Tolon-Kumbungu,Guinea savanna
+812,008012,West Mamprusi,Guinea savanna
+813,008013,East Mamprusi,Guinea savanna
+901,009001,Builsa,Guinea savanna
+902,009002,Kassena-Nankani,Guinea savanna
+903,009003,Bongo,Sudan savanna
+904,009004,Bolgatanga,Guinea savanna
+905,009005,Bawku West,Sudan savanna
+906,009006,Bawku East,Sudan savanna

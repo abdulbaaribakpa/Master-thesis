@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering
+  \begin{threeparttable}
+  \caption{Descriptive Statistics: Forest Loss and Baseline Forest Cover}
+  \label{tab:loss_desc}
+  \begin{tabular}{@{}lrrrrrrrrr@{}}
+    \toprule
+     & N & \% zero & Mean & SD & P25 & Median & P75 & P90 & Max \\
+    \midrule
+    Annual loss (ha) & 2,247 & 11.9 & 629 & 1,166 & 11 & 174 & 719 & 1,789 & 11,514 \\
+    Baseline forest (ha, 2000) & 107 & -- & 65,052 & 83,738 & 1,458 & 41,612 & 96,012 & 174,660 & 476,273 \\
+    \bottomrule
+  \end{tabular}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item \textit{Notes:} Annual forest loss is measured at the district-year level across 107 districts and 21 years (2001--2021); baseline forest cover is measured once per district in 2000. Forest loss is derived from Hansen Global Forest Change v1.11 (30\,m) within each district's 2000 forest mask (canopy cover $\geq 30\%$). The zero column reports the share of district-years with exactly zero recorded loss. Three districts with zero baseline forest cover in 2000 are excluded from the analytical sample.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}

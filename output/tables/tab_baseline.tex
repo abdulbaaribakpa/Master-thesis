@@ -1,0 +1,26 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Market access and annual forest loss: baseline PPML estimates},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Outcome is annual forest loss in hectares. All columns are estimated by PPML with district-clustered standard errors in parentheses. District fixed effects absorb time-invariant district heterogeneity. Columns (2) and (3) weight observations by baseline forest cover in 2000, so the estimates place greater weight on forest-rich districts. Column (3) replaces common year effects with region-by-year fixed effects, absorbing shocks common to districts within the same region-year.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+hline{2}={1-4}{solid, black, 0.05em},
+hline{4}={1-4}{solid, black, 0.05em},
+hline{1}={1-4}{solid, black, 0.1em},
+hline{9}={1-4}{solid, black, 0.1em},
+column{2-4}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) & (3) \\
+$\ln MA_{it}$ & \num{-0.294}*** & \num{-0.241}*** & \num{-0.171}** \\
+& (\num{0.060}) & (\num{0.082}) & (\num{0.067}) \\
+Observations & \num{2247} & \num{2247} & \num{2160} \\
+District FE & Yes & Yes & Yes \\
+Year FE & Yes & Yes & No \\
+Region x Year FE & No & No & Yes \\
+Baseline-forest weights & No & Yes & Yes \\
+\end{talltblr}
+\end{table}

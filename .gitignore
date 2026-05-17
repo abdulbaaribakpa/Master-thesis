@@ -1,0 +1,44 @@
+# macOS and editor state
+.DS_Store
+.vscode/
+.Rhistory
+.RData
+.Rproj.user/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+output/writeup/
+writeup/build/
+
+# Raw source inputs are documented but not redistributed.
+data/raw/**
+!data/raw/
+!data/raw/README.md
+
+# Generated intermediates and archived material
+data/intermediate/
+data/archive/
+output/archive/
+output/population_validation/
+output/tables/_archive/
+output/figures/drivers_of_deforestation.jpeg
+
+# Drafts and local reference libraries
+draft_slides/
+literature/
+
+# Temporary rendered reports
+*.html
+~$*

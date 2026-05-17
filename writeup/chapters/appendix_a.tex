@@ -1,0 +1,584 @@
+% !TeX root = ../main_article.tex
+% Appendix A: Model derivations
+\section{Appendix: Model Derivations}
+\label{app:model_derivations}
+
+This appendix provides the derivations for the land-use threshold in
+\eqref{land_use_condition}, the land expenditure share in
+\eqref{expenditure_share}, and the trade and market-access expressions in
+Section~\ref{sec:trade_market_access}.
+
+\subsection{Land-Use Threshold}
+
+Starting from the unit-cost expression in \eqref{unit_cost}, a farmer on
+plot~$\omega$ clears forest whenever production on type-$F$ land is cheaper
+than production on existing farmland:
+\begin{equation*}
+    k_i^F(\omega) < k_i^A(\omega).
+\end{equation*}
+Substituting the unit costs for the two land types gives:
+\begin{equation*}
+    \frac{\xi}{\varphi_i^F(\omega)} \left(q_i^F\right)^{\alpha}
+    w_i^{\gamma} m_i^{1-\alpha-\gamma}
+    <
+    \frac{\xi}{\varphi_i^A(\omega)} \left(q_i^A\right)^{\alpha}
+    w_i^{\gamma} m_i^{1-\alpha-\gamma}.
+\end{equation*}
+Because the productivity draws are strictly positive and the common terms
+$\xi$, $w_i^{\gamma}$, and $m_i^{1-\alpha-\gamma}$ do not vary across land
+types within district~$i$, they cancel from both sides. The condition
+therefore reduces to:
+\begin{equation*}
+    \frac{\left(q_i^F\right)^{\alpha}}{\varphi_i^F(\omega)}
+    <
+    \frac{\left(q_i^A\right)^{\alpha}}{\varphi_i^A(\omega)}.
+\end{equation*}
+Multiplying through by
+$\varphi_i^A(\omega)\varphi_i^F(\omega)\left(q_i^A\right)^{-\alpha} > 0$
+and rearranging yields:
+\begin{equation*}
+    \frac{\varphi_i^F(\omega)}{\varphi_i^A(\omega)}
+    >
+    \left(\frac{q_i^F}{q_i^A}\right)^{\alpha},
+\end{equation*}
+which is exactly the threshold condition in \eqref{land_use_condition}. The
+farmer therefore clears forest only when the productivity advantage of
+type-$F$ land is large enough to offset its higher land rent.
+
+\subsection{Aggregation Across Plots}
+
+To aggregate the plot-level land-use decision, define the cost-adjusted
+productivity draw for each land type:
+\begin{equation}
+    \label{app:cost_adjusted_productivity}
+    \tilde{\varphi}_i^T(\omega)
+    \equiv
+    \varphi_i^T(\omega)\left(q_i^T\right)^{-\alpha},
+    \qquad T \in \{A,F\}.
+\end{equation}
+Under this definition, farmland is chosen whenever
+\begin{equation*}
+    \tilde{\varphi}_i^A(\omega) > \tilde{\varphi}_i^F(\omega).
+\end{equation*}
+Hence the share of plots assigned to existing farmland is:
+\begin{equation}
+    \label{app:pi_selection}
+    \pi_i
+    =
+    \Pr\!\left(\tilde{\varphi}_i^A > \tilde{\varphi}_i^F\right).
+\end{equation}
+
+From \eqref{frechet_distribution}, the marginal distribution of
+$\varphi_i^T$ is Fr\'{e}chet with cumulative distribution function:
+\begin{equation*}
+    \Pr\!\left(\varphi_i^T \leq x\right)
+    =
+    \exp\!\left\{-\Lambda_i^T x^{-\theta}\right\},
+    \qquad x>0.
+\end{equation*}
+If $X \sim \text{Fr\'{e}chet}(\Lambda,\theta)$ and $c>0$, then:
+\begin{align*}
+    \Pr(cX \leq x)
+    &=
+    \Pr\!\left(X \leq \frac{x}{c}\right)
+    =
+    \exp\!\left\{-\Lambda \left(\frac{x}{c}\right)^{-\theta}\right\}
+    \\
+    &=
+    \exp\!\left\{-\Lambda c^{\theta} x^{-\theta}\right\}.
+\end{align*}
+Therefore,
+\begin{equation*}
+    cX \sim \text{Fr\'{e}chet}\!\left(\Lambda c^{\theta}, \theta\right).
+\end{equation*}
+Applying this scaling result with $c = \left(q_i^T\right)^{-\alpha}$ implies
+that $\tilde{\varphi}_i^T$ is also Fr\'{e}chet with shape parameter
+$\theta$ and scale parameter
+$\Lambda_i^T \left(q_i^T\right)^{-\theta\alpha}$. Define:
+\begin{equation}
+    \label{app:effective_land_scale}
+    \Phi_i^T \equiv \Lambda_i^T \left(q_i^T\right)^{-\theta\alpha},
+    \qquad T \in \{A,F\}.
+\end{equation}
+Then
+\begin{equation*}
+    \Pr\!\left(\tilde{\varphi}_i^T \leq x\right)
+    =
+    \exp\!\left\{-\Phi_i^T x^{-\theta}\right\},
+    \qquad
+    f_{\tilde{\varphi}_i^T}(x)
+    =
+    \theta \Phi_i^T x^{-\theta-1}
+    \exp\!\left\{-\Phi_i^T x^{-\theta}\right\}.
+\end{equation*}
+
+Using independence across the two land-type draws, the farmland share is:
+\begin{align*}
+    \pi_i
+    &=
+    \Pr\!\left(\tilde{\varphi}_i^A > \tilde{\varphi}_i^F\right)
+    \\
+    &=
+    \int_0^{\infty}
+    \Pr\!\left(\tilde{\varphi}_i^F < x\right)
+    f_{\tilde{\varphi}_i^A}(x)\,dx
+    \\
+    &=
+    \int_0^{\infty}
+    \exp\!\left\{-\Phi_i^F x^{-\theta}\right\}
+    \theta \Phi_i^A x^{-\theta-1}
+    \exp\!\left\{-\Phi_i^A x^{-\theta}\right\}\,dx
+    \\
+    &=
+    \theta \Phi_i^A
+    \int_0^{\infty}
+    x^{-\theta-1}
+    \exp\!\left\{-(\Phi_i^A + \Phi_i^F)x^{-\theta}\right\}\,dx.
+\end{align*}
+Now use the change of variables
+$z = (\Phi_i^A + \Phi_i^F)x^{-\theta}$, so that
+$dz = -\theta(\Phi_i^A + \Phi_i^F)x^{-\theta-1}\,dx$. This gives:
+\begin{align*}
+    \pi_i
+    &=
+    \frac{\Phi_i^A}{\Phi_i^A + \Phi_i^F}
+    \int_0^{\infty} e^{-z}\,dz
+    \\
+    &=
+    \frac{\Phi_i^A}{\Phi_i^A + \Phi_i^F}.
+\end{align*}
+This proves \eqref{expenditure_share}.
+
+Equation \eqref{expenditure_share} first gives the measure of plots
+allocated to existing farmland. In this environment, the same
+Fr\'{e}chet selection property also implies that this measure equals the
+corresponding share of land expenditure, so the same object $\pi_i$ can be
+used for both interpretations in the main text.
+
+\subsection{Trade and Market Access}
+
+This subsection derives the price index in \eqref{eq:price_index}, the
+trade share in \eqref{eq:trade_share}, bilateral trade in
+\eqref{eq:bilateral_trade}, and district revenue in \eqref{eq:revenue}.
+
+\subsubsection*{Preferences and CES Demand}
+
+The representative consumer in district $j$ solves the standard CES
+expenditure-minimization problem associated with \eqref{eq:ces}. The
+resulting expenditure on variety $v$ is:
+\begin{equation*}
+    p_j(v)c_j(v)
+    =
+    \frac{p_j(v)^{1-\sigma}}{P_j^{1-\sigma}}E_j,
+    \qquad
+    P_j
+    =
+    \left(
+        \int_{\mathcal{G}} p_j(v)^{1-\sigma}\,dv
+    \right)^{1/(1-\sigma)}.
+\end{equation*}
+The remaining task is therefore to characterize the distribution of the
+lowest delivered price faced by consumers in district $j$.
+
+\subsubsection*{Delivered Price Distribution}
+
+Using \eqref{unit_cost}, the unit cost on land type $T$ can be written as:
+\begin{equation*}
+    k_i^T(\omega)
+    =
+    \frac{u_i\left(q_i^T\right)^{\alpha}}{\varphi_i^T(\omega)},
+    \qquad
+    u_i \equiv \xi\,w_i^{\gamma}m_i^{1-\alpha-\gamma}.
+\end{equation*}
+The delivered price from district $i$ to district $j$ on land type $T$ is
+$\tau_{ij}k_i^T(\omega)$. Since productivity is Fr\'{e}chet, its survival
+function is:
+\begin{align*}
+    \Pr\!\bigl(\tau_{ij}k_i^T(\omega) > p\bigr)
+    &=
+    \Pr\!\left(
+        \varphi_i^T(\omega)
+        <
+        \frac{\tau_{ij}u_i\left(q_i^T\right)^{\alpha}}{p}
+    \right)
+    \\
+    &=
+    \exp\!\left\{
+        -\Lambda_i^T
+        \left(
+            \frac{\tau_{ij}u_i\left(q_i^T\right)^{\alpha}}{p}
+        \right)^{-\theta}
+    \right\}
+    \\
+    &=
+    \exp\!\left\{
+        -\Phi_i^T(\tau_{ij}u_i)^{-\theta}p^{\theta}
+    \right\}.
+\end{align*}
+
+After the farmer chooses the cheaper land type on each plot, the delivered
+price from district $i$ depends on $k_i(\omega)=\min\{k_i^A(\omega),k_i^F(\omega)\}$.
+Independence across land-type draws then implies:
+\begin{equation*}
+    \Pr\!\bigl(\tau_{ij}k_i(\omega) > p\bigr)
+    =
+    \exp\!\left\{
+        -(\Phi_i^A+\Phi_i^F)(\tau_{ij}u_i)^{-\theta}p^{\theta}
+    \right\}.
+\end{equation*}
+
+For a randomly drawn variety, delivered prices have the same distribution
+as for a randomly drawn plot. Combining the survival terms across all
+origin districts therefore gives:
+\begin{equation}
+    \label{app:psi_j}
+    \Psi_j
+    \equiv
+    \sum_{i\in\mathcal I}
+    (\tau_{ij}u_i)^{-\theta}\bigl[\Phi_i^A+\Phi_i^F\bigr].
+\end{equation}
+Hence the minimum delivered price in district $j$ satisfies:
+\begin{equation*}
+    \Pr\!\bigl(p_j(v)>p\bigr)
+    =
+    \exp\!\left\{-\Psi_j p^{\theta}\right\},
+\end{equation*}
+with density
+\begin{equation*}
+    g_j(p)
+    =
+    \theta\Psi_j p^{\theta-1}\exp\!\left\{-\Psi_j p^{\theta}\right\}.
+\end{equation*}
+
+\subsubsection*{Price Index}
+
+Substituting this density into the CES price index yields:
+\begin{align*}
+    P_j^{1-\sigma}
+    &=
+    \int_0^\infty p^{1-\sigma}g_j(p)\,dp
+    \\
+    &=
+    \theta\Psi_j
+    \int_0^\infty
+    p^{\theta-\sigma}
+    \exp\!\left\{-\Psi_j p^{\theta}\right\}\,dp.
+\end{align*}
+Using the change of variables $z=\Psi_j p^{\theta}$ gives:
+\begin{equation*}
+    P_j^{1-\sigma}
+    =
+    \Gamma\!\left(\frac{\theta+1-\sigma}{\theta}\right)
+    \Psi_j^{(\sigma-1)/\theta},
+\end{equation*}
+which requires $\theta>\sigma-1$. Raising both sides to the power
+$\theta/(\sigma-1)$ yields:
+\begin{equation*}
+    P_j^{-\theta}
+    =
+    \chi\,\Psi_j,
+    \qquad
+    \chi
+    \equiv
+    \left[
+        \Gamma\!\left(\frac{\theta+1-\sigma}{\theta}\right)
+    \right]^{\theta/(\sigma-1)}.
+\end{equation*}
+Substituting \eqref{app:psi_j} into this expression gives the price index
+formula in \eqref{eq:price_index}.
+
+\subsubsection*{Trade Shares and Bilateral Trade}
+
+Let
+\begin{equation*}
+    A_{ij}
+    \equiv
+    (\Phi_i^A+\Phi_i^F)(\tau_{ij}u_i)^{-\theta}.
+\end{equation*}
+The density of district $i$'s delivered price in market $j$ is then:
+\begin{equation*}
+    g_{ij}(p)
+    =
+    \theta A_{ij}p^{\theta-1}\exp\!\left\{-A_{ij}p^{\theta}\right\}.
+\end{equation*}
+District $i$ is the cheapest supplier to district $j$ when it offers price
+$p$ and every other district offers a delivered price above $p$. Hence:
+\begin{align*}
+    \pi_{ij}
+    &=
+    \int_0^\infty
+    \prod_{k\neq i}\Pr\!\bigl(\tau_{kj}k_k(v)>p\bigr)\,
+    g_{ij}(p)\,dp
+    \\
+    &=
+    \int_0^\infty
+    \theta A_{ij}p^{\theta-1}\exp\!\left\{-\Psi_jp^{\theta}\right\}\,dp
+    \\
+    &=
+    \frac{A_{ij}}{\Psi_j}.
+\end{align*}
+Using $P_j^{-\theta}=\chi\Psi_j$ and substituting back for $A_{ij}$ gives
+\eqref{eq:trade_share}. Bilateral trade then follows directly from CES
+spending:
+\begin{equation*}
+    X_{ij}
+    =
+    \pi_{ij}E_j,
+\end{equation*}
+which yields \eqref{eq:bilateral_trade}.
+
+\subsubsection*{District Revenue and Market Access}
+
+Summing bilateral trade over destinations:
+\begin{align*}
+    \text{Revenue}_i
+    &=
+    \sum_{j\in\mathcal I}X_{ij}
+    \\
+    &=
+    \chi(\Phi_i^A+\Phi_i^F)u_i^{-\theta}
+    \sum_{j\in\mathcal I}
+    \tau_{ij}^{-\theta}\frac{E_j}{P_j^{-\theta}}.
+\end{align*}
+Define
+\begin{equation}
+    \label{app:fma_definition}
+    \text{FMA}_i
+    \equiv
+    \sum_{j\in\mathcal I}
+    \tau_{ij}^{-\theta}\frac{E_j}{P_j^{-\theta}}.
+\end{equation}
+Substituting \eqref{app:fma_definition} into the previous display yields
+\eqref{eq:revenue}.
+
+Equation \eqref{eq:price_index} defines the consumer-side measure
+$\text{CMA}_j \equiv P_j^{-\theta}$, while \eqref{app:fma_definition}
+defines the exact farmer-side measure. These are distinct objects in the
+full model. Under the standard small-trade-share and
+expenditure-proportionality approximations used in the market-access
+literature, however, they are proportional, which is why the main text
+uses ``market access'' as a generic shorthand.
+
+\subsection{Equilibrium Deforestation}
+\label{app:equilibrium_derivation}
+
+This subsection derives the equilibrium deforestation equation
+\eqref{eq:equilibrium_deforestation} from the forest-land
+market-clearing condition.
+
+\subsubsection*{Forest-Land Market Clearing}
+
+Under the Cobb-Douglas technology in \eqref{production_function}, a share
+$\alpha$ of food revenue is paid to land. By the expenditure share in
+\eqref{expenditure_share}, the fraction $(1 - \pi_i)$ accrues to forest
+land:
+\begin{equation}
+    \label{app:forest_payment}
+    q_i^F \cdot D_i = (1 - \pi_i)\,\alpha\;\text{Revenue}_i.
+\end{equation}
+The fixed supply of existing farmland, $\bar{L}_i$, similarly implies
+\begin{equation*}
+    q_i^A \bar{L}_i = \pi_i\,\alpha\;\text{Revenue}_i.
+\end{equation*}
+Dividing the forest-land payment by the farmland payment gives
+\eqref{deforestation_demand}. The derivation below uses
+\eqref{app:forest_payment} because the revenue expression substitutes
+directly into that condition.
+
+\subsubsection*{Substituting Revenue and the Expenditure Share}
+
+From \eqref{eq:revenue}, district revenue is:
+\begin{equation*}
+    \text{Revenue}_i
+    =
+    \chi\,(\Phi_i^A + \Phi_i^F)\,u_i^{-\theta}\,\text{FMA}_i.
+\end{equation*}
+Using $1 - \pi_i = \Phi_i^F / (\Phi_i^A + \Phi_i^F)$ from
+\eqref{expenditure_share}, the product
+$(1 - \pi_i)(\Phi_i^A + \Phi_i^F)$ simplifies to $\Phi_i^F$. Substituting
+into \eqref{app:forest_payment} and expanding $\Phi_i^F = \Lambda_i^F\,(q_i^F)^{-\theta\alpha}$:
+\begin{equation}
+    \label{app:forest_clearing_eq}
+    q_i^F \cdot D_i
+    =
+    \alpha\,\chi\,\Lambda_i^F\,(q_i^F)^{-\theta\alpha}\,u_i^{-\theta}\,\text{FMA}_i.
+\end{equation}
+
+\subsubsection*{Imposing the Forest Supply Curve}
+
+Substituting the forest supply curve $q_i^F = \varPsi_i\,D_i^{\eta}$ from
+\eqref{forest_supply} into both sides of \eqref{app:forest_clearing_eq}:
+\begin{equation*}
+    \varPsi_i\,D_i^{1+\eta}
+    =
+    \alpha\,\chi\,\Lambda_i^F\,\varPsi_i^{-\theta\alpha}\,D_i^{-\eta\theta\alpha}
+    \,u_i^{-\theta}\,\text{FMA}_i.
+\end{equation*}
+Collecting terms in $D_i$ on the left and $\varPsi_i$ on the right:
+\begin{equation}
+    \label{app:Di_collected}
+    D_i^{1+\eta(1+\theta\alpha)}
+    =
+    \alpha\,\chi\,\Lambda_i^F\,
+    \varPsi_i^{-(1+\theta\alpha)}\,
+    u_i^{-\theta}\,\text{FMA}_i.
+\end{equation}
+
+\subsubsection*{Substituting Wages and Market Access}
+
+Recall from \eqref{unit_cost} that the non-land cost bundle is
+$u_i = \xi\,w_i^{\gamma}\,m_i^{1-\alpha-\gamma}$. Raising to the power
+$-\theta$:
+\begin{equation*}
+    u_i^{-\theta}
+    =
+    \xi^{-\theta}\,w_i^{-\theta\gamma}\,m_i^{-\theta(1-\alpha-\gamma)}.
+\end{equation*}
+The free-mobility condition $w_i = \bar{U}\,P_i$ gives
+$w_i^{-\theta\gamma} =
+\bar{U}^{-\theta\gamma}\bigl(P_i^{-\theta}\bigr)^{\gamma}$. From
+\eqref{eq:price_index}, $P_i^{-\theta} = \text{CMA}_i$. Substituting:
+\begin{equation*}
+    u_i^{-\theta}
+    =
+    \xi^{-\theta}\,\bar{U}^{\,-\theta\gamma}\,
+    \text{CMA}_i^{\;\gamma}\,
+    m_i^{-\theta(1-\alpha-\gamma)}.
+\end{equation*}
+Under the standard proportionality approximation, both consumer and farmer
+market access are proportional to a common measure $MA_i$:
+$\text{CMA}_i \propto MA_i$ and $\text{FMA}_i \propto MA_i$. Substituting
+into \eqref{app:Di_collected}:
+\begin{align*}
+    D_i^{1+\eta(1+\theta\alpha)}
+    &\propto
+    \Lambda_i^F\,\varPsi_i^{-(1+\theta\alpha)}\,
+    m_i^{-\theta(1-\alpha-\gamma)}\,
+    MA_i^{\gamma}\cdot MA_i
+    \\
+    &=
+    \Lambda_i^F\,\varPsi_i^{-(1+\theta\alpha)}\,
+    m_i^{-\theta(1-\alpha-\gamma)}\,
+    MA_i^{1+\gamma}.
+\end{align*}
+The exponent on $MA_i$ has two components: $1$ from farmer market access
+(the direct sales channel) and $\gamma$ from consumer market access
+operating through wages (the indirect cost channel). 
+
+\subsubsection*{Log-Linearization}
+
+Taking logs of both sides:
+\begin{equation*}
+    \bigl(1 + \eta(1+\theta\alpha)\bigr)\,\ln D_i
+    =
+    (1+\gamma)\,\ln MA_i
+    +
+    \ln\Lambda_i^F
+    -
+    (1+\theta\alpha)\,\ln\varPsi_i
+    -
+    \theta(1-\alpha-\gamma)\,\ln m_i
+    +
+    \kappa,
+\end{equation*}
+where $\kappa \equiv \ln\alpha + \ln\chi - \theta\ln\xi
+- \theta\gamma\ln\bar{U}$ absorbs constants common to all districts.
+Define the district-specific composite:
+\begin{equation*}
+    \Omega_i
+    \;\equiv\;
+    \ln\Lambda_i^F
+    \;-\; (1+\theta\alpha)\,\ln\varPsi_i
+    \;-\; \theta(1-\alpha-\gamma)\,\ln m_i.
+\end{equation*}
+Dividing both sides by $1 + \eta(1+\theta\alpha)$ yields
+\eqref{eq:equilibrium_deforestation}:
+\begin{equation*}
+    \ln D_i
+    \;=\;
+    \frac{\kappa}{1+\eta(1+\theta\alpha)}
+    \;+\;
+    \frac{1+\gamma}{1+\eta(1+\theta\alpha)}\;\ln MA_i
+    \;+\;
+    \frac{\Omega_i}{1+\eta(1+\theta\alpha)}.
+\end{equation*}
+
+% Appendix B: Data appendix
+\section{Appendix: Data Appendix}
+\label{app:data}
+
+This appendix reports supporting descriptive statistics for the road-upgrade
+project layer, travel-time matrix, and forest-loss data used in the empirical
+analysis.
+
+\subsection{Road Upgrade Projects}
+\label{app:road_upgrade_projects}
+
+\input{../output/tables/road_upgrade_summary.tex}
+
+\subsection{Travel Times}
+\label{app:travel_times}
+
+\input{../output/tables/travel_time_descriptives.tex}
+
+\subsection{Forest Loss and Baseline Forest Cover}
+\label{app:forest_loss_data}
+
+\begin{table}[H]
+  \centering
+  \begin{threeparttable}
+  \caption{Descriptive Statistics: Forest Loss and Baseline Forest Cover}
+  \label{tab:loss_desc}
+  \setlength{\tabcolsep}{3pt}
+  \scriptsize
+  \input{../output/tables/loss_descriptives_bare.tex}
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item \textit{Notes:} Annual forest loss is measured at the district--year level across 107 districts and 21 years (2001--2021); baseline forest cover is measured once per district in 2000. Forest loss is derived from Hansen Global Forest Change v1.11 (30\,m) within each district's 2000 forest mask (canopy cover $\geq 30\%$). The \% zero column reports the share of district-years with exactly zero recorded loss. Three districts with zero baseline forest cover in 2000 are excluded from the analytical sample.
+  \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+% Appendix C: Additional estimation results
+\section{Additional Estimation Results}
+\label{app:estimation}
+
+This appendix reports first-stage diagnostics, reduced-form estimates, and
+additional heterogeneity specifications that support the results in
+\Cref{ch:results}.
+
+\subsection{First Stage for the Baseline Instrument}
+\label{app:baseline_first_stage}
+
+\inputtablewithlabel{../output/tables/tab_first_stage.tex}{tab:first_stage}
+\clearpage
+
+\subsection{Diagnostics for Alternative Instruments}
+\label{app:alternative_iv_diagnostics}
+
+\inputtablewithlabel{../output/tables/tab_app_robust_first_stage.tex}{tab:app_robust_first_stage}
+
+\inputtablewithlabel{../output/tables/tab_app_robust_reduced_form.tex}{tab:app_robust_reduced_form}
+\clearpage
+
+\subsection{Future Market-Access Placebo Checks}
+\label{app:placebo_checks}
+
+\inputtablewithlabel{../output/tables/tab_app_placebo_future_ma.tex}{tab:app_placebo_future_ma}
+\clearpage
+
+\subsection{Ecological-Zone Heterogeneity}
+\label{app:ecozone_heterogeneity}
+
+\inputtablewithlabel{../output/tables/tab_app_ecozone_heterogeneity.tex}{tab:app_ecozone_heterogeneity}
+
+\inputtablewithlabel{../output/tables/tab_app_ecozone_first_stage.tex}{tab:app_ecozone_first_stage}
+
+\inputtablewithlabel{../output/tables/tab_gsps_nonfarm_zone_mechanism.tex}{tab:gsps_nonfarm_zone_mechanism}
+\clearpage
+
+\subsection{Forest-Reserve Heterogeneity}
+\label{app:reserve_heterogeneity}
+
+\inputtablewithlabel{../output/tables/tab_app_reserve_heterogeneity.tex}{tab:app_reserve_heterogeneity}
+
+\inputtablewithlabel{../output/tables/tab_app_reserve_first_stage.tex}{tab:app_reserve_first_stage}

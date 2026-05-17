@@ -1,0 +1,262 @@
+% ============================================================
+% Economics Thesis - Journal-Style Article Draft
+% =============================================================
+\documentclass[12pt, a4paper, oneside]{article}
+
+% --- Encoding & Fonts ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}              % Latin Modern — clean, professional
+
+% --- Page Layout ---
+\usepackage[
+  left=1.5in,
+  right=1in,
+  top=1in,
+  bottom=1in
+]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\doublespacing                     % standard for thesis submissions
+
+% --- Language & Typography ---
+\usepackage[english]{babel}
+\usepackage{microtype}             % subtle spacing improvements
+\usepackage{csquotes}              % proper inline and block quotes
+
+% --- Math ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}             % extends amsmath
+
+% --- Tables ---
+\usepackage{booktabs}              % \toprule, \midrule, \bottomrule
+\usepackage{tabularx}              % full-width tables
+\usepackage{multirow}
+\usepackage{siunitx} 
+\usepackage{tabularray}              % align decimals in columns
+\sisetup{
+  input-symbols = {()},
+  table-format  = -1.3,
+  group-separator = {,}
+}
+\usepackage{threeparttable}        % table + notes (standard in econ)
+\usepackage{dcolumn}               % decimal-aligned columns for stargazer/estout
+\newcolumntype{d}[1]{D{.}{.}{#1}}
+
+% --- Figures ---
+\usepackage{graphicx}
+\graphicspath{{../output/figures/}{../output/maps/}}
+\usepackage{float}                 % [H] placement
+\usepackage{subcaption}            % side-by-side figures
+\usepackage[labelfont=bf]{caption} % bold "Figure 1:" labels
+
+% --- Colors & Links ---
+\usepackage[dvipsnames]{xcolor}
+\usepackage[
+  colorlinks  = true,
+  linkcolor   = NavyBlue,
+  citecolor   = NavyBlue,
+  urlcolor    = NavyBlue,
+  breaklinks  = true
+]{hyperref}
+\usepackage[nameinlink]{cleveref}  % \cref auto-detects "Table", "Figure", etc.
+
+% --- Bibliography (Author-Year, economics standard) ---
+\usepackage[
+  style       = authoryear,
+  backend     = bibtex,
+  natbib      = true,              % enables \citep and \citet
+  maxcitenames= 2,
+  maxbibnames = 99,
+  uniquelist  = false,
+  dashed      = false,
+  doi         = false,
+  isbn        = false,
+  url         = false,
+  eprint      = false
+]{biblatex}
+\addbibresource{references.bib}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist{nosep}                    % compact lists
+
+% --- Appendix ---
+\usepackage[toc]{appendix}
+
+% --- Headers & Footers ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\setlength{\headheight}{14.5pt}
+\renewcommand{\headrulewidth}{0pt}
+
+% --- Paragraph Formatting ---
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% =============================================================
+%  Custom Macros
+% =============================================================
+
+% --- Estimator / Variable Shortcuts ---
+\newcommand{\E}{\mathbb{E}}                    % expectation
+\newcommand{\Var}{\operatorname{Var}}           % variance
+\newcommand{\Cov}{\operatorname{Cov}}           % covariance
+\newcommand{\plim}{\operatorname{plim}}         % probability limit
+\newcommand{\indep}{\perp \!\!\! \perp}         % independence symbol
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}   % iid distributed
+
+% --- Regression notation ---
+\newcommand{\betahat}{\hat{\beta}}
+\newcommand{\yhat}{\hat{y}}
+\newcommand{\uhat}{\hat{u}}
+\newcommand{\epsilonhat}{\hat{\varepsilon}}
+
+% --- IV / 2SLS ---
+\newcommand{\firstst}{\text{1\textsuperscript{st} stage}}
+\newcommand{\secondst}{\text{2\textsuperscript{nd} stage}}
+\newcommand{\reducedform}{\text{Reduced form}}
+\newcommand{\fstat}{F\text{-stat}}
+
+% --- Significance stars ---
+\newcommand{\sym}[1]{\ensuremath{^{#1}}}
+
+% --- Handy wrappers ---
+\newcommand{\tb}[1]{\textbf{#1}}
+\newcommand{\ti}[1]{\textit{#1}}
+\newcommand{\fn}[1]{\footnote{#1}}
+
+% --- Fixed effects shorthand ---
+\newcommand{\fe}[1]{\text{#1 FE}}
+
+% --- Table note environment ---
+\newcommand{\tablenote}[1]{%
+  \begin{tablenotes}[flushleft]\footnotesize
+    \item \textit{Notes:} #1
+  \end{tablenotes}
+}
+
+% --- Input generated table files, which carry their own labels ---
+\newcommand{\inputtablewithlabel}[2]{%
+  \input{#1}
+}
+
+% =============================================================
+\begin{document}
+
+% --- Title Page ---
+\pagenumbering{Alph}
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Roads, Market Access and Forest Loss: Evidence from Ghana\par}
+  \vspace{1.5cm}
+  {\large Abdul Baari Bakpa\par}
+  \vspace{1cm}
+  {\large A thesis submitted in partial fulfillment of the requirements\\
+          for the degree of Master in Economics\par}
+  \vspace{1cm}
+  {\large Department of Economics\\
+          Sciences Po\par}
+  \vspace{1.5cm}
+  {\large May 2026\par}
+  \vfill
+  {\normalsize Supervisor: Professor Clément Imbert\par}
+\end{titlepage}
+
+% --- Front Matter ---
+\pagenumbering{roman}
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+
+I am deeply grateful to my supervisor, Professor Clément Imbert, for his
+guidance, careful scrutiny, and generous feedback throughout this thesis. His
+comments pushed me to sharpen the argument, improve, and
+bring the project to a higher standard.
+
+I also thank the members of the Development Reading Group for their insightful
+comments and suggestions. I am also highly indebted to Professor Justine
+Knebelmann for giving me the opportunity to present my work and receive feedback
+at an important stage of the project. I also thank Viktor Veterinarov for his
+additional guidance and support.
+
+ I am also grateful to Professor Jack Willis for his thoughtful suggestions during the
+early stage of the thesis, when I was still developing the research question and
+choosing a topic.
+
+Finally, my endless appreciation goes to my classmates for the many moments we shared throughout the
+year, especially during the times when I needed a break and a fresh mind. I am
+particularly grateful to the Wednesday Mabillon CROUS group for the
+conversations, meals, and friendship. I also thank Deborah Mukundwa for the
+weekend activities that helped me recharge and return to the work with renewed energy.
+
+\clearpage
+
+\begin{center}
+  {\Large\bfseries Roads, Market Access and Forest Loss: Evidence from Ghana\par}
+  \vspace{0.75em}
+  {\large Abdul Baari Bakpa\par}
+\end{center}
+
+\vspace{1.5em}
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+This paper studies whether road-induced improvements in market access affect forest loss in Ghana. I digitize annual road upgrade projects from 2001 to 2021, use the road network to compute changes in travel times between districts, and construct a district-year measure of market access. A spatial trade model with endogenous land use motivates a constant-elasticity empirical specification linking market access to forest loss. I find that improved market access reduces forest loss: a 1\% increase in market access lowers expected annual forest loss by about 0.38\%. Evidence from household data suggests that better connected districts increase fertilizer and pesticide use without significantly expanding cultivated area. The results show that transport improvements can reduce forest loss when better connectivity shifts agricultural adjustment toward input intensification rather than land expansion.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Market access; roads; forest loss; deforestation; agricultural intensification; Ghana.
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+% --- Main Text ---
+\clearpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------
+\input{chapters/01_introduction}
+
+% ---------------------------------------------------
+
+\section{Model}
+\label{ch:theory}
+\input{chapters/02_theoretical_framework}
+
+% ---------------------------------------------------
+
+\section{Data Construction}
+\label{ch:data}
+\input{chapters/03_data_construction}
+
+% ---------------------------------------------------
+
+\section{Estimation Technique and Results}
+\label{ch:results}
+\input{chapters/04_estimation_results}
+
+% ---------------------------------------------------
+
+\section{Conclusion}
+\label{ch:conclusion}
+\input{chapters/06_conclusion}
+\clearpage
+
+% --- Bibliography ---
+\clearpage
+\printbibliography[heading=bibintoc, title={References}]
+
+% --- Appendix ---
+\newpage
+
+\begin{appendices}
+\input{chapters/appendix_a}
+\end{appendices}
+
+\end{document}

@@ -1,0 +1,32 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lcccc}
+\toprule
+   & \multicolumn{2}{c}{\textit{Baseline}} & \multicolumn{2}{c}{\textit{Interacted with forest cover}} \\
+   \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} \\
+   & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS} & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS} \\
+   \midrule
+   \emph{Variables}\\
+   Log market access                      & -0.573$^{***}$ & -1.05$^{***}$ & -0.519$^{***}$ & -0.928$^{***}$\\   
+                                          & (0.139)        & (0.237)       & (0.128)        & (0.222)\\   
+   Log MA $\times$ Baseline forest (std)  &                &               & 0.334$^{***}$  & 0.593$^{***}$\\   
+                                          &                &               & (0.100)        & (0.146)\\   
+   \midrule 
+    \emph{Fixed-effects}\\
+   District and year FE                   & Yes            & Yes           & Yes            & Yes\\  
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations                           & 2,126          & 2,126         & 2,126          & 2,126\\  
+   R$^2$                                  & 0.894          & 0.896         & 0.896          & 0.899\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Clustered (district) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: log(1 + forest loss in ha). Panel covers 2001--2021. The distance IV is log distant market access constructed with a 100\,km capital-to-capital exclusion buffer. Baseline forest cover is standardised (mean zero, unit SD) in the interaction specifications. First-stage statistics from fixest: col.~(2) = 40.5; col.~(4) = 18.6.}}%
+}%
+\endgroup

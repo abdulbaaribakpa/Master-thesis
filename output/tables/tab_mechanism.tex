@@ -1,0 +1,28 @@
+\begin{table}
+\centering
+\scriptsize
+\begin{talltblr}[         %% tabularray outer open
+caption={Market Access and Agricultural Input Use},
+label={tab:mechanisms},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Each column reports an OLS regression of a district-wave outcome mean on lagged log market access. The sample consists of district-wave cells from matched GSPS agricultural households observed in the 2010, 2014, and 2018 waves. For binary outcomes (all except cultivated area), the outcome is the share of sampled households in the district-wave cell; cultivated area is measured as mean hectares. Market access is measured two years before the coded survey year, matching the 2010, 2014, and 2018 waves to the 2008, 2012, and 2016 road-network measures. All specifications include district and year fixed effects. Standard errors, clustered at the district level, are in parentheses.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+width={1\linewidth},
+colspec={X[1.8,l]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]X[1,c]},
+hline{2}={1-7}{solid, black, 0.05em},
+hline{4}={1-7}{solid, black, 0.05em},
+hline{1}={1-7}{solid, black, 0.1em},
+hline{8}={1-7}{solid, black, 0.1em},
+column{2-7}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& Fertilizer & Pesticide & Purchased seed & Tractor & Area (ha) & Non-farm \\
+Log market access & \num{0.076}** & \num{0.056}*** & \num{0.023} & \num{-0.019} & \num{2.020} & \num{0.042} \\
+& (\num{0.035}) & (\num{0.019}) & (\num{0.036}) & (\num{0.038}) & (\num{1.654}) & (\num{0.040}) \\
+N & \num{278} & \num{278} & \num{278} & \num{278} & \num{277} & \num{278} \\
+R$^2$ & \num{0.755} & \num{0.729} & \num{0.523} & \num{0.863} & \num{0.449} & \num{0.598} \\
+District FE & X & X & X & X & X & X \\
+Year FE & X & X & X & X & X & X \\
+\end{talltblr}
+\end{table}

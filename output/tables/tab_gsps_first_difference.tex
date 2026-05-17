@@ -1,0 +1,28 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lcccc}
+\toprule
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} & \multicolumn{1}{c}{(4)} \\
+   & \multicolumn{1}{c}{Fertilizer} & \multicolumn{1}{c}{Pesticide} & \multicolumn{1}{c}{Purch.\ Seed} & \multicolumn{1}{c}{Tractor} \\
+   \midrule
+   \emph{Variables}\\
+   $\Delta$ Lagged log(Market Access)  & 0.018   & 0.061$^{***}$ & -0.003                & -0.028\\   
+                                       & (0.022) & (0.011)       & (0.083)               & (0.051)\\   
+   \midrule 
+    \emph{Fixed-effects}\\
+   Period FE                           & Yes     & Yes           & Yes                   & Yes\\  
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations                        & 4,345   & 4,345         & 4,345                 & 4,345\\  
+   R$^2$                               & 0.009   & 0.003         & $7.42\times 10^{-5}$  & 0.132\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Clustered (district) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: change in binary input-use indicator between adjacent survey waves. First differences computed over four-year gaps: 2010--2014 and 2014--2018. Market access is the corresponding change in district-level lagged log bilateral market access (2008--2012 and 2012--2016). Period fixed effects absorb common trends across the two differenced intervals. Standard errors clustered at the district level.}}%
+}%
+\endgroup

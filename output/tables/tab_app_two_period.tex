@@ -1,0 +1,28 @@
+\begingroup
+\setbox0=\hbox{%
+\begin{tabular}{lccc}
+\toprule
+   & \multicolumn{1}{c}{(1)} & \multicolumn{1}{c}{(2)} & \multicolumn{1}{c}{(3)} \\
+   & \multicolumn{1}{c}{OLS} & \multicolumn{1}{c}{2SLS (Distance)} & \multicolumn{1}{c}{2SLS (Recentered)} \\
+   \midrule
+   \emph{Variables}\\
+   Beginning-of-period log MA & -0.333$^{*}$ & -0.731$^{*}$ & -0.072\\   
+                              & (0.184)      & (0.412)      & (0.341)\\   
+   \midrule 
+    \emph{Fixed-effects}\\
+   District and period FE     & Yes          & Yes          & Yes\\  
+   \midrule 
+    \emph{Fit statistics}\\
+   Observations               & 208          & 208          & 208\\  
+   R$^2$                      & 0.941        & 0.942        & 0.940\\  
+\midrule
+\end{tabular}
+}%
+\vbox{%
+\copy0%
+\vskip0.25em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize $^{***}p<0.01$; $^{**}p<0.05$; $^{*}p<0.10$. Clustered (district) standard errors in parentheses.}}%
+\vskip0.15em%
+\hbox{\parbox[t]{\wd0}{\raggedright\scriptsize Dependent variable: log(1 + period forest loss in ha). Two periods: 2001--2010 and 2011--2021, with district and period fixed effects. Distance IV: beginning-of-period log distant MA (100\,km buffer). Recentered IV: beginning-of-period Borusyak--Hull instrument. First-stage statistics from fixest: distance = 19.1; recentered = 34.2.}}%
+}%
+\endgroup

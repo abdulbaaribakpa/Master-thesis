@@ -1,0 +1,182 @@
+% !TeX root = ../main_article.tex
+% Section: Theoretical Framework
+
+
+
+\subsection{Environment}
+\label{sec:environment}
+
+Consider a spatial economy with $I$ districts, indexed by $i$ when acting as a producer and by $j$ when acting as a market. Districts trade agricultural output through a road network. Trade costs are iceberg: delivering one unit of output from district $i$ to district $j$ requires shipping $\tau_{ij} \geq 1$ units, with $\tau_{ii}=1$. These costs summarize the resources lost in moving goods across space, including fuel, travel time, spoilage, and road quality. Road construction or upgrading lowers $\tau_{ij}$ for the district pairs whose least cost routes use the improved links.
+
+Each district produces a continuum of agricultural varieties. Consumers in district $j$ supply labor locally, receive wage $w_j$, and allocate expenditure across agricultural varieties according to a CES utility function with elasticity of substitution $\sigma>1$. Consumers are indifferent to the origin of a variety and purchase each variety from the district that offers the lowest delivered price. Let $p_j(v)$ denote the price of variety $v$ faced by consumers in district $j$.
+
+A district's access to demand depends on the size of destination markets and the cost of reaching them. In the model, road infrastructure affects farmers through this market access channel: roads change bilateral trade costs, trade costs change access to markets, and market access changes the prices, revenues, and land rents that farmers face locally.
+
+
+\subsection{Technology}
+\label{sec:technology} 
+
+Each district contains a continuum of agricultural plots indexed by $\omega$. A plot can be one of two land types, existing farmland ($A$) or standing forest ($F$) ( $T \in \{A, F\}$ ) that could be cleared for cultivation.
+A farmer on plot $\omega$ of type $T$ in district $i$ combines three inputs to produce agricultural output using a Cobb-Douglas technology:
+\begin{equation}
+    \label{production_function}
+    Y_i(\omega \mid T) = \varphi_i^T(\omega) \left(L_i^T\right)^{\alpha} N_i^{\gamma} M_i^{1-\alpha-\gamma}
+\end{equation}
+where $\varphi_i^T(\omega)$ is the plot specific productivity of plot $\omega$ on land type $T$ in district $i$, $L_i^T$ is the quantity of type-$T$ land used in production, $N_i$ is labor, and $M_i$ captures purchased non-land inputs such as fertilizers, pesticides, and seeds. The technology exhibits constant returns to scale, so doubling all inputs exactly doubles output. This assumption is standard in the trade and agriculture literature and implies that farm size is indeterminate in equilibrium, so I can work with a representative farmer per plot without loss of generality.
+
+Productivity varies across plots within a district. Following \citet{ARAUJO2025103559}, I assume that the productivities on the two land types for each plot $\omega$ are drawn jointly from a bivariate Fr\'{e}chet distribution:
+\begin{equation}
+    \label{frechet_distribution}
+    F_i(\varphi^A, \varphi^F) =
+    \exp\left\{
+    -\Lambda_i^A \left(\varphi^A\right)^{-\theta}
+    -\Lambda_i^F \left(\varphi^F\right)^{-\theta}
+    \right\}
+\end{equation}
+where $\Lambda_i^T > 0$ is the scale parameter for land type $T$ in district $i$, and $\theta > 0$ is the shape parameter common to both land types. The scale parameter $\Lambda_i^T$ shifts the entire distribution of productivity draws on type-$T$ land: a district with high $\Lambda_i^F$ has many forest plots that would be highly productive if cleared. One can think of $\Lambda_i^F$ as capturing soil quality, rainfall, and other agroecological characteristics that determine how productive cleared forest would be in a given district. Similarly, $\Lambda_i^A$ reflects the baseline fertility of existing farmland.
+
+The shape parameter $\theta$ plays a different role. It governs the degree of heterogeneity in productivity across plots within a district. When $\theta$ is small, productivity draws are highly dispersed---some plots are far more productive than others---and farmers are selective about which plots to cultivate on each land type. When $\theta$ is large, plots are more homogeneous, and the land-use decision depends less on idiosyncratic productivity and more on the relative price of forest versus farmland. In the limiting case as $\theta \to \infty$, all plots of a given type have the same productivity, and the land-use decision reduces to a simple comparison of land rents.
+
+With the production technology and productivity distribution in hand, I now turn to the farmer's land-use decision---the point at which deforestation enters the model.
+
+\subsection{Land Choice}
+\label{sec:land_use}
+
+A farmer on plot $\omega$ in district $i$ observes the local land rent $q_i^T$ for each land type $T \in \{A, F\}$, the local wage $w_i$, and the price of material inputs $m_i$. The term $m_i$ is the per-unit cost of purchasing the composite input $M_i$ defined in \eqref{production_function}. Taking these prices as given, the farmer chooses the cost-minimizing mix of land, labor, and materials to produce one unit of output. The resulting unit cost for a farmer on plot $\omega$ of land type $T$ in district $i$ is:
+\begin{equation}
+    \label{unit_cost}
+    k_i^T(\omega) = \frac{\xi}{\varphi_i^T(\omega)} \left(q_i^T\right)^{\alpha} w_i^{\gamma} \, m_i^{1-\alpha-\gamma}
+\end{equation}
+where $\xi = \alpha^{-\alpha} \, \gamma^{-\gamma} \, (1-\alpha-\gamma)^{-(1-\alpha-\gamma)}$. The unit cost is inversely proportional to plot-specific productivity $\varphi_i^T(\omega)$. A more productive plot produces each unit of output using fewer inputs. 
+
+A farmer on plot $\omega$ can produce on existing farmland at unit cost $k_i^A(\omega)$ or clear forest and produce at unit cost $k_i^F(\omega)$. The farmer selects whichever type yields the lower unit cost, $\min\{k_i^A(\omega),\, k_i^F(\omega)\}$. Since the wage $w_i$ and material input price $m_i$ are the same within a district regardless of land type, these terms cancel when comparing costs across $A$ and $F$. The land use decision therefore reduces to a comparison of two plot specific objects: relative productivity and relative land rents. A farmer chooses to clear forest, that is, to produce on type-$F$ land, if and only if:
+\begin{equation}
+    \label{land_use_condition}
+    \frac{\varphi_i^F(\omega)}{\varphi_i^A(\omega)} \; > \; \left(\frac{q_i^F}{q_i^A}\right)^{\alpha}
+\end{equation}
+A farmer clears forest only when the productivity gain from doing so more than compensates for the higher rent on forest land assuming $q_i^F > q_i^A$.
+
+To obtain the share of expenditure that farmers in each district allocate to each land type, I aggregate the individual farmer choices across all plots. If $\varphi_i^T$ is Fr\'{e}chet, then its scaled variable $\tilde{\varphi}_i^T = \varphi_i^T \left(q_i^T\right)^{-\alpha}$ is also Fr\'{e}chet with shape parameter $\theta$ and scale parameter $\Lambda_i^T \left(q_i^T\right)^{-\theta \alpha}$. This follows from the scaling property: if $X \sim \text{Fr\'{e}chet}(\Lambda, \theta)$, then $cX \sim \text{Fr\'{e}chet}(\Lambda c^{\theta}, \theta)$ for any $c>0$. Define the effective land-type parameter as $\Phi_i^T \equiv \Lambda_i^T \left(q_i^T\right)^{-\theta\alpha}$. Integrating over the threshold in \eqref{land_use_condition} yields the share of expenditure on farmland in district $i$ as:
+\begin{equation}
+    \label{expenditure_share}
+   \pi_i = \frac{\Phi_i^A}{\Phi_i^A + \Phi_i^F} 
+\end{equation}  
+A formal derivation is provided in Appendix~\ref{app:model_derivations}.
+
+To translate the land type expenditure share into hectares, let $\bar{L}_i$ denote the fixed stock of existing farmland in district $i$. Under Cobb-Douglas production, a share $\alpha$ of revenue is paid to land. Since $\pi_i$ is the share of land payments going to existing farmland and $1-\pi_i$ is the share going to forest land, market clearing in the two land markets implies:
+\begin{equation}
+    q_i^A \bar{L}_i = \pi_i \alpha\,\text{Revenue}_i,
+    \qquad
+    q_i^F D_i = (1-\pi_i)\alpha\,\text{Revenue}_i .
+\end{equation}
+Dividing the forest-land payment by the farmland payment gives the demand for newly cleared forest land:
+\begin{equation}
+    \label{deforestation_demand}
+    D_i = \frac{1-\pi_i}{\pi_i}\frac{q_i^A}{q_i^F} \cdot \bar{L}_i .
+\end{equation}
+This expression is the bridge from land choice shares to deforested hectares: for a given stock of existing farmland, deforestation rises when a larger share of land payments flows to forest land or when existing farmland becomes expensive relative to forest land.
+
+I assume that the supply of forest land is upward sloping:
+\begin{equation}
+    \label{forest_supply}
+q_i^F = \varPsi_i  D_i^{\eta}
+\end{equation}
+where $\varPsi_i$ captures district specific clearing costs such as terrain, slope, and forest density, and $\eta > 0$ captures the increasing marginal cost of clearing.
+
+
+\subsection{Trade and Market Access}
+\label{sec:trade_market_access}
+\subsubsection*{Preferences}
+
+A representative consumer in district $j$ has income $E_j$ and spends all of it on a composite  variety of food.
+Within the food composite, varieties are substitutable with a constant elasticity $\sigma > 1$:
+%
+\begin{equation}\label{eq:ces}
+U_j = \left(\int_{\mathcal{G}} c_j(v)^{(\sigma-1)/\sigma}\;\mathrm{d} v \right)^{\sigma/(\sigma-1)}
+\end{equation}
+%
+where $\mathcal{G}$ is the set of all food varieties produced across all districts and $v$ indexes a generic variety.
+Standard CES demand gives the expenditure on variety $v$ as a function of its price $p_j(v)$ and the food price index $P_j$.
+
+\subsubsection*{Trade structure}
+
+Food is shipped from district $i$ to district $j$ at iceberg cost $\tau_{ij} \geq 1$. After optimally choosing land type, a farmer on plot $\omega$ in district $i$ has unit cost $k_i(\omega) = \min\{k_i^A(\omega),\,k_i^F(\omega)\}$. The delivered price in district $j$ is therefore $p_{ij}(\omega) = \tau_{ij}\,k_i(\omega)$. Consumers in $j$ buy each variety from the cheapest source across all districts.
+
+Because productivity draws are Fr\'{e}chet and farmers are competitive, the distribution of the minimum delivered price across origins is available in closed form. This yields tractable expressions for the price index, trade shares, and district revenue. Appendix~\ref{app:model_derivations} provides the derivation.
+
+
+
+The food price index in district $j$ aggregates over the cost competitiveness of all supplying districts:
+%
+\begin{equation}\label{eq:price_index}
+P_j^{-\theta} = \chi \sum_{i \in \mathcal{I}} \bigl(\tau_{ij}\,u_i\bigr)^{-\theta}\;\bigl[\Phi_i^A + \Phi_i^F\bigr] \equiv CMA_j
+\end{equation}
+%
+where $u_i \equiv \xi\,w_i^{\gamma}\,m_i^{1-\alpha-\gamma}$ is the nonland cost bundle in district $i$, $\Phi_i^T = \Lambda_i^T(q_i^T)^{-\theta\alpha}$ is the effective land type scale, and $\chi$ is a constant depending on $\theta$ and $\sigma$.
+A district with low wages, cheap inputs, productive land, or good road connections to $j$ (lower $\tau_{ij}$) contributes to lowering $P_j$. Following \citet{REDDING200453}, I refer to this as consumer market access in district $j$. It captures how easily consumers in $j$ can access the variety of food produced across all districts. 
+
+\subsubsection*{Trade shares}
+
+District $i$'s share of district $j$'s food expenditure is the probability that $i$ is the cheapest source for a randomly drawn variety:
+%
+\begin{equation}\label{eq:trade_share}
+\pi_{ij} = \frac{(\Phi_i^A + \Phi_i^F)\;(\tau_{ij}\,u_i)^{-\theta}}{P_j^{-\theta} / \chi}
+\end{equation}
+%
+By the Fr\'{e}chet selection property, this probability also equals the fraction of $j$'s food spending that goes to producers in $i$.
+Bilateral trade from $i$ to $j$ is therefore:
+%
+\begin{equation}\label{eq:bilateral_trade}
+X_{ij} = \pi_{ij} \cdot E_j = \frac{\chi\;(\Phi_i^A + \Phi_i^F)\;(\tau_{ij}\,u_i)^{-\theta}}{P_j^{-\theta}} \cdot E_j
+\end{equation}
+
+\subsubsection*{District revenue}
+
+Total food revenue accruing to farmers in district $i$ is the sum of bilateral trade over all destinations:
+%
+\begin{align}\label{eq:revenue}
+\text{Revenue}_i &= \sum_{j \in \mathcal{I}} X_{ij} = \chi\;(\Phi_i^A + \Phi_i^F)\;u_i^{-\theta}\;\sum_{j \in \mathcal{I}} \tau_{ij}^{-\theta}\;\frac{E_j}{P_j^{-\theta}} 
+\end{align}
+%
+$\sum_j \tau_{ij}^{-\theta}\,E_j / P_j^{-\theta} \equiv \text{FMA}_i$ can be interpreted as farmer market access. It captures how large each destination market is ($E_j$), how accessible it is ($\tau_{ij}^{-\theta}$), and how much competition district $i$ faces there. Under the standard \citet{donaldson2001railroads} approximation, farmer and consumer market access are proportional, so I use the term market access generically. 
+Following  \citet{donaldson2001railroads},  approximations of small trade shares and proportionality between population and food expenditure ($E_j \propto Pop_j$), the first-order approximation of the market-access measure is:
+
+\begin{equation}
+    \label{ma_aprox}
+   MA_i \cong \sum_{j \ne i} \tau_{ij}^{-\theta}\,Pop_j 
+\end{equation}
+
+\subsection{Equilibrium}
+\label{sec:equilibrium}
+
+The forest land market pins down the equilibrium level of deforestation in each district. Under the Cobb-Douglas technology in \eqref{production_function}, a constant share $\alpha$ of food revenue goes to land. Of that payment, the fraction $(1-\pi_i)$ flows to forest land, as determined by the land-use selection in \eqref{expenditure_share}. This payment must equal the forest rent times the area cleared, tying the demand for newly cleared hectares directly to the revenue that farmers earn from food sales.
+
+Market access is the key driver. A district with better road connections to large consuming markets sells more food, earns more revenue, and directs a larger payment to forest land, pulling more hectares into cultivation. Two forces prevent unlimited clearing. First, the upward sloping forest supply curve in \eqref{forest_supply} means that farmers exhaust the easiest plots first; each additional hectare costs more to convert ($\eta > 0$). Second, rising forest rents shift the land use margin in \eqref{expenditure_share}: as clearing grows more expensive, more farmers stay on existing farmland, reducing the share of revenue that reaches forest land.
+
+Equating forest-land demand with supply, substituting the revenue expression from \eqref{eq:revenue}, and imposing the free-mobility condition $w_i = \bar{U}\,P_i$ yields a closed form relationship between deforestation and market access. Appendix~\ref{app:model_derivations} provides the full derivation. The equilibrium demand for deforestation in log form is:
+%
+\begin{equation}
+    \label{eq:equilibrium_deforestation}
+    \ln D_i
+    \;=\;
+    \frac{\kappa}{1 + \eta\,(1 + \theta\alpha)}
+    \;+\;
+    \frac{1 + \gamma}{1 + \eta\,(1 + \theta\alpha)}
+    \;\ln MA_i
+    \;+\;
+    \frac{\Omega_i}{1 + \eta\,(1 + \theta\alpha)}
+\end{equation}
+%
+where $\gamma$ is the labor share in production, $MA_i$ is district-level market access, $\kappa$ collects parameters common to all districts, and $\Omega_i$ captures district-specific fundamentals: the productivity of forest land ($\Lambda_i^F$), clearing costs ($\varPsi_i$), and the local price of material inputs ($m_i$).
+
+The elasticity of deforestation with respect to market access, $\frac{1+\gamma}{1+\eta(1+\theta\alpha)}$, is the central object. The numerator reflects how strongly revenue responds to market access. A unit increase comes directly from expanded sales to outside markets; the additional $\gamma$ comes indirectly through production costs, as higher market access lowers the local price index, which reduces wages under free mobility and further raises revenue. The denominator captures two dampening forces: the clearing cost elasticity $\eta$, which governs how quickly the marginal hectare becomes costlier to convert, and the land use selection term $\theta\alpha$, which measures how sharply rising forest rents redirect farmers back to existing farmland.
+
+
+This elasticity should be interpreted as the benchmark land clearing response under the Cobb-Douglas technology in \eqref{production_function}. The specification keeps the model tractable and informs the reduced-form estimating equation, but it does not explicitly model  substitution margin between land and purchased inputs. If land and purchased inputs are more substitutable, an increase in market access can generate a smaller land clearing response, since farmers can raise output by using more inputs on existing cultivated land. If they are less substitutable, the revenue effect of market access passes more directly into land demand and forest conversion. An explicit technology choice margin, as in \citet{farrokhi_pellegrina2023}, would make this substitution channel appear more explicitly. I therefore interpret the empirical coefficient as a reduced-form response that includes both the land rent channel and any offsetting input intensification response. I therefore complement the main estimates with suggestive mechanism evidence on input use to assess whether the data are consistent with this offsetting intensification response.
+ 
+
+
+
+
+
+

@@ -1,0 +1,43 @@
+\begin{table}
+\centering
+\scriptsize
+\begin{talltblr}[
+caption={Non-farm participation by ecological zone},
+label={tab:gsps_nonfarm_zone_mechanism},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Panel A reports household-weighted means of non-farm enterprise participation using GSPS household weights. Panel B reports an OLS regression using district-wave means of non-farm enterprise participation. District and year fixed effects are included. Standard errors are clustered by district and reported in parentheses. Forest belt is the omitted ecological-zone group.},
+]
+{
+colspec={X[2.4,l]X[1,c]},
+hline{1}={1-2}{solid, black, 0.1em},
+hline{2}={1-2}{solid, black, 0.05em},
+hline{7}={1-2}{dashed, black, 0.04em},
+hline{9}={1-2}{solid, black, 0.05em},
+hline{21}={1-2}{solid, black, 0.1em},
+column{2}={}{halign=c},
+column{1}={}{halign=l},
+cell{1}{1}={c=2}{halign=l},
+cell{7}{1}={c=2}{halign=l},
+}
+Panel A: Non-farm participation levels & \\
+Ecological zone & Weighted mean \\
+Forest belt & 0.354 \\
+Coastal savanna & 0.386 \\
+Northern savanna & 0.229 \\
+Transition & 0.334 \\
+Panel B: Market-access response & \\
+& Coefficient \\
+Log market access & 0.030 \\
+ & (0.030) \\
+Log market access $\times$ Coastal savanna & 0.092*** \\
+ & (0.029) \\
+Log market access $\times$ Northern savanna & -0.051* \\
+ & (0.030) \\
+Log market access $\times$ Transition & 0.505 \\
+ & (2.535) \\
+Observations & 278 \\
+R$^2$ & 0.602 \\
+District FE & Yes \\
+Year FE & Yes \\
+\end{talltblr}
+\end{table}

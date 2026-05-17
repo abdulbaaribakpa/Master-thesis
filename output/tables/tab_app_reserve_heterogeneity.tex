@@ -1,0 +1,40 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Forest-reserve heterogeneity in the market-access effect},
+label={tab:app_reserve_heterogeneity},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Outcome is annual forest loss in hectares. All columns are estimated by PPML with district-clustered standard errors in parentheses. Reserve exposure is pre-2001 forest reserve area divided by district area, standardized to mean zero and unit standard deviation. Panel A reports the baseline interaction specification; Panel B adds the first-stage residual and its reserve-exposure interaction as a control function. Column (2) weights observations by baseline forest cover in 2000.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]},
+hline{2}={1-3}{solid, black, 0.05em},
+hline{1}={1-3}{solid, black, 0.1em},
+hline{7}={1-3}{dashed, black, 0.05em},
+hline{16}={1-3}{solid, black, 0.05em},
+hline{20}={1-3}{solid, black, 0.1em},
+column{2-3}={}{halign=c},
+cell{1,3-6,8-19}{1}={}{halign=l},
+cell{2,7}{1}={c=3}{halign=l},
+}                     %% tabularray inner close
+& (1) & (2) \\
+Panel A: Baseline Interaction & Panel A: Baseline Interaction & Panel A: Baseline Interaction \\
+Market Access & -0.397*** & -0.341*** \\
+& (0.067) & (0.089) \\
+Market Access $\times$ reserve exposure (std) & 0.102*** & 0.097* \\
+& (0.038) & (0.049) \\
+Panel B: Control-Function Interaction & Panel B: Control-Function Interaction & Panel B: Control-Function Interaction \\
+Market Access & -0.565*** & -0.411*** \\
+& (0.121) & (0.129) \\
+Market Access $\times$ reserve exposure (std) & 0.118** & 0.056 \\
+& (0.049) & (0.042) \\
+$\hat v_{it}$ & 0.285 & 0.053 \\
+& (0.183) & (0.148) \\
+$\hat v_{it}$ $\times$ reserve exposure (std) & 0.012 & 0.140* \\
+& (0.108) & (0.081) \\
+Observations & 2,247 & 2,247 \\
+District FE & Yes & Yes \\
+Year FE & Yes & Yes \\
+Baseline-forest weights & No & Yes \\
+\end{talltblr}
+\end{table}

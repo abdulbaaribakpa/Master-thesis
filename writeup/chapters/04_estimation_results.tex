@@ -1,0 +1,344 @@
+% !TeX root = ../main_article.tex
+% Section: Estimation Technique and Results
+% Identification strategy → Estimating equations → Main results → Robustness
+
+
+
+\subsection{From Theory to Empirical Specification}
+\label{sec:empirical_specification}
+
+In the model, road improvements affect forest clearing by changing bilateral trade costs, which are summarized by district market access. This market access formulation is useful because a road upgrade need not occur inside district $i$ to affect district $i$: any upgrade that changes the least cost travel time network can change district $i$'s access to destination markets. Conditional on district fundamentals, the model implies a constant elasticity relationship between equilibrium deforestation and market access.
+
+Although the model is static, I interpret the panel as a sequence of static equilibria indexed by the annual road network. As in market access studies of transport infrastructure, the model disciplines the construction of $MA_{it}$, while the empirical design uses changes in market access over time to estimate the reduced form response of annual forest loss.
+
+The benchmark model predicts that higher market access raises forest clearing by increasing agricultural revenues and land rents. The corresponding theoretical elasticity is $(1+\gamma)/[1+\eta(1+\theta\alpha)]$, which is smaller when forest supply is less elastic and when rising forest rents push farmers toward existing farmland. I use this expression to guide the estimating equation rather than as a strict sign restriction. In the data, the estimated coefficient captures the reduced form effect of market access on forest loss, including offsetting adjustments through input use, crop choice, or land use intensification that are outside the benchmark model.
+
+Taking this constant elasticity relationship to the data raises a practical issue: annual forest loss is zero in 11.9\% of observations in the estimation sample, so $\ln D_{it}$ is undefined for these district-years. A common workaround is to estimate models using $\ln(1+D_{it})$, which retains zero observations. However, \citet{ChenRoth2024} show that coefficients from log-like transformations with zeros depend on the units of measurement; for example, measuring forest loss in hectares rather than square kilometers can change the estimated coefficient. Such coefficients should therefore not be interpreted as proportional response elasticities. Because the model motivates a proportional-response parameter, I estimate a multiplicative specification using Poisson pseudo maximum likelihood.
+\begin{equation}
+\label{eq:ppml}
+\mathbb{E}\!\left[D_{it} \mid MA_{it}, \alpha_i, \delta_t\right]
+\;=\; \exp\!\big(\alpha_i + \delta_t + \varepsilon \ln MA_{it}\big),
+\end{equation}
+where $D_{it}$ is annual forest loss in hectares in district $i$ and year $t$, $\alpha_i$ absorbs time invariant district fundamentals such as forest land productivity and clearing costs, and $\delta_t$ captures shocks common to all districts in a given year. This specification preserves the model's constant elasticity structure at the level of the conditional mean: the coefficient on $\ln MA_{it}$ is the elasticity of expected forest loss with respect to market access. PPML also avoids the retransformation problem that can make log linear estimates inconsistent when the outcome is heteroskedastic \citep{SantosSilvaTenreyro2006}.
+
+
+
+
+
+\subsection{Baseline Estimates}
+\label{baseline_estimates}
+Panel A of Table~\ref{tab:main_results} reports baseline PPML estimates
+of equation~\eqref{eq:ppml}. The coefficient on  market access is
+negative and statistically significant in all three specifications.
+Column~(1) includes district and year fixed effects without weighting.
+Column~(2), my preferred specification, weights observations by each
+district's baseline (2000) forest cover, placing greater weight on
+districts with more forest at risk; Appendix Table~\ref{tab:loss_desc}
+documents the large cross-district variation in baseline forest
+endowments that motivates this weighting choice.
+Column~(3) replaces common year effects with region-by-year fixed
+effects, which absorb shocks shared by districts within a region in a
+given year.
+
+\inputtablewithlabel{../output/tables/tab_main.tex}{tab:main_results}
+
+Columns~(1) and~(2) yield very similar estimates. In the preferred
+specification, the coefficient of $-0.241$ implies that a $1\%$
+increase in market access is associated with a $0.24\%$ decline in
+expected annual forest loss. In column~(3), the coefficient attenuates
+to $-0.171$ but remains negative and significant at the $5\%$ level,
+suggesting that the result is not driven entirely by shocks common to
+districts within the same region.\footnote{Column~(3) is estimated on a
+slightly smaller sample (2{,}160 vs.\ 2{,}247 district-years). With
+region-by-year fixed effects, PPML drops 87 observations in region-year
+cells with only zero forest loss outcomes, so part of the difference
+between columns~(2) and~(3) reflects sample composition as well as the
+richer fixed effect structure.}
+
+
+
+\subsection{Endogeneity of Market Access}
+\label{ma_endo}
+A  concern is that market access may be endogenous. My measure is
+constructed from upgrades to trunk, primary, secondary, and tertiary
+roads, which are planned and financed by the central government. If
+such projects are targeted toward districts with higher population
+density, stronger economic activity, or greater political importance,
+then the baseline  estimates may reflect nonrandom road placement
+rather than the causal effect of connectivity itself. Because
+destination population is fixed at its 2000 level, reverse causality
+through migration or local demand does not mechanically enter the
+market access measure; the remaining concern is the endogenous timing
+and placement of road investments.
+
+To address this concern, I instrument actual market access with a
+distant market access measure that excludes destinations within 100 km
+of district $i$. The instrument is defined as
+\begin{equation}
+    \label{instrument_enq}
+Z_{it}^{100km} = \sum_{j:\,\mathrm{dist}(i,j)>100\text{ km}}
+\frac{Pop_{j,2000}}{\tau_{ijt}^{\theta}}
+\end{equation}
+
+where $\mathrm{dist}(i,j)$ is the capital to capital geographic
+distance between districts $i$ and $j$. The instrument is relevant
+because road upgrades anywhere in the network can change district
+$i$'s travel time to distant markets and therefore its overall market
+access. The exclusion restriction is that, conditional on district and
+year fixed effects, changes in access to these distant markets affect
+district $i$'s forest loss only through their effect on district $i$'s
+market access. This assumption is more plausible than using nearby
+market access because road improvements that mainly change access to
+distant destinations are less likely to be targeted in response to
+district $i$'s contemporaneous agricultural expansion, forest loss
+pressure, or other local economic conditions that directly affect
+forest loss. Similar leave-out market access instruments are used in
+\citet{ARAUJO2025103559} and \citet{donaldson2001railroads}.
+
+Appendix Table~\ref{tab:first_stage} reports the first stage relationship between
+the distant market access instrument and actual market access. The
+instrument is strongly relevant in all specifications. In the preferred
+weighted specification, the first stage coefficient is positive and
+precisely estimated, and the corresponding first stage $F$-statistic is
+2026.4.
+
+Panel B of Table~\ref{tab:main_results} reports the corresponding control function PPML estimates. In the preferred specification, adding the control function residual makes the market access coefficient more negative, from $-0.241$ in Panel~A to $-0.379$ in Panel~B. This shift is consistent with positive selection of road improvements into districts with stronger underlying forest loss pressure, which would attenuate the baseline estimate toward zero.
+
+
+
+Under the IV identifying assumption, the estimate in column (2)  implies
+that a $1\%$ increase in market access reduces expected annual
+forest loss by about $0.38\%$. The median within district change
+in log market access between 2001 and 2021 is $\Delta \ln MA = 0.165$
+(equivalently, a $17.9\%$ increase), which  therefore translates into a
+$6.1\%$ reduction in expected annual loss relative to the 2001
+counterfactual.\footnote{All magnitudes follow from the PPML
+elasticity $\Delta E[D]/E[D] = \exp(\beta \Delta \ln MA) - 1$,
+evaluated at $\beta = -0.379$.} At the sample average annual loss
+of $629$ hectares per district, this corresponds to roughly $38$
+fewer hectares per district-year, or about $4{,}100$ hectares per
+year when scaled to the sample's total annual loss of approximately
+$67{,}300$ hectares.
+
+
+
+
+
+
+
+\subsection{Robustness}
+
+
+I assess robustness of the result along two margins: how market access is measured
+and how the instrument is constructed. Table~\ref{tab:robust_ma_defs}
+shows that the baseline result is not sensitive to alternative
+definitions of market access. In the literature, some  measure market access using
+travel time to major cities only, while others augment domestic market
+access with an international market component. I prefer the bilateral
+domestic measure for two reasons. First, it captures access to the full
+domestic demand network rather than only a small set of metropolitan
+destinations. According to the 2021 Population and Housing Census,
+13,359,489 people, or 43.3\% of Ghana's population, lived in rural
+areas, compared with 17,472,530 (56.7\%) in urban areas; restricting
+market access to metropolitan destinations therefore omits a large
+share of domestic demand \citep{gss2021phc_headline}. Second, the
+international component is likely less informative in Ghana because
+cocoa, the main export crop, is sold under a nationally administered
+pricing system that dampens spatial variation in producer prices.
+COCOBOD, through the Producer Price Review Committee, sets a national
+cocoa producer price each season, and Licensed Buying Companies buy
+from farmers at this administered price.\footnote{The administered
+producer price is usually quoted per 64~kg bag and per tonne. Buyers'
+margins and related marketing charges are also centrally determined.}
+The estimates are very similar even in magnitude across definitions:
+the coefficient is $-0.241$ in the bilateral baseline, $-0.258$ under
+the metro only measure, and $-0.206$ when world market access is added.
+The negative relationship between market access and forest loss
+therefore does not depend on the particular way connectivity is measured.
+\inputtablewithlabel{../output/tables/tab_robust_ma_defs.tex}{tab:robust_ma_defs}
+
+
+Table~\ref{tab:robust_iv_designs} shows that the causal result is also
+robust to alternative instrument constructions. In the baseline design,
+I instrument market access with distant market access that excludes
+destinations within 100 km. I first vary this exclusion radius to
+150 km. I then use a recentered instrument following
+\citet{borusyak_hull2023},
+constructed by randomly reshuffling road project completion years,
+recomputing annual travel times and market access,\footnote{In the
+implementation, I hold the set of projects, road geometries, and
+edge to project matches fixed and average expected log market access
+over 1{,}000 reshuffled completion year assignments; only project timing
+is permuted.} and using realized
+log market access relative to its expected value under the simulated
+timelines. Table~\ref{tab:app_robust_first_stage}
+shows that all three instruments remain very strong, while Appendix
+Table~\ref{tab:app_robust_reduced_form} shows that each instrument is
+negatively related to forest loss in the reduced form. The main
+control function PPML estimates in Table~\ref{tab:robust_iv_designs}
+remain negative across all three designs: $-0.379$ for the 100 km
+instrument, $-0.291$ for the 150 km instrument, and $-0.246$ for the
+recentered IV. Although the 150 km estimate is less precise, all three
+specifications point to the same conclusion: improved market access
+reduces annual forest loss.
+\inputtablewithlabel{../output/tables/tab_robust_iv_designs.tex}{tab:robust_iv_designs}
+
+As a falsification check, Appendix Table~\ref{tab:app_placebo_future_ma} tests whether market-access improvements predict forest loss that occurred before those improvements took place. Column 1 regresses cumulative forest loss from 2001 to 2010 (scaled by baseline forest cover in 2000) on the change in log market access from 2010 to 2021, controlling for log market access in 2001. By construction, future market-access gains cannot cause past deforestation. The coefficient is small and statistically indistinguishable from zero, which eliminates the concern that the main result is generated by a spurious relationship between future connectivity gains and earlier forest loss.
+ 
+
+
+\subsection{Mechanisms}
+
+I examine two channels through which market access could reduce forest loss: land-saving intensification and household reallocation. Under land-saving intensification, lower trade costs can improve access to purchased inputs such as fertilizer, pesticides, and improved seeds. This channel is consistent with \citet{farrokhi_pellegrina2023}, who show that trade in agricultural inputs can raise productivity by encouraging adoption of modern input-intensive technologies. In my setting, if improved input access allows farmers to produce more on existing cultivated land, forest loss can fall because output expands through intensification rather than area expansion. Under a reallocation channel, better market access can expand non-farm income opportunities, leading agricultural households to diversify away from cultivation \citep{asher_novosad2020,deichmann_shilpi_vakis2009,zhang_xu2024}. If household labor is a binding input in farming, this diversification may reduce pressure to expand cultivated area or clear forest \citep{kilic_et_al2009,vasco_et_al2020}. These channels have distinct testable implications. Land-saving intensification predicts higher adoption of purchased inputs with no corresponding increase in cultivated area. Reallocation predicts greater participation in non-farm enterprise activity and, if labor constraints bind, a decline in cultivated area.
+
+
+
+I test these predictions using three waves of the Ghana
+Socioeconomic Panel Survey (2009/10, 2013/14, 2017/18;
+\citet{osei_oseiakoto_aryeetey_dzanku_udry_2022_gsps}). At the household level, I construct six outcomes: binary indicators for whether the household used fertilizer, pesticide, purchased seed,
+or a tractor on any plot; a binary indicator for engagement in
+any non-farm activity; and total cultivated area in hectares. I collapse these to district--year means, constructing shares for the five binary outcomes and average hectares for cultivated area, and estimate
+\begin{equation}
+\label{eq:mechanism}
+Y_{it} = \alpha_i + \delta_t + \beta \ln MA_{i,t-2} + \varepsilon_{it},
+\end{equation}
+where $Y_{it}$ is the outcome in district $i$ and wave $t$, $\alpha_i$
+and $\delta_t$ are district and wave fixed effects, and
+$\ln MA_{i,t-2}$ is log market access two years before the survey
+year. The lag reflects the timing of input and land decisions
+relative to the recalled farming season.\footnote{Wave 1 fieldwork
+(October 2009 -- May 2010) recalls the 2009 season, so I match it
+to 2008 market access; waves 2 and 3 are matched analogously.
+Input and planting decisions are made at the start of the season,
+before the market access measure of the survey year is realized.}
+Standard errors are clustered at the district level.
+
+Table~\ref{tab:mechanisms} shows that improved market access raises
+the share of households using fertilizer and pesticide, without
+expanding cultivated area or drawing labor into non-farm activity.
+This pattern is consistent with an intensification channel, in which
+farmers substitute purchased inputs for land, rather than with a
+reallocation channel in which better access pulls labor and income out
+of agriculture. The null on cultivated area also provides no evidence for the
+extensive-margin response through which market access might increase
+forest loss.
+
+A 10\% increase in
+market access raises the fertilizer use share by about 0.76
+percentage points  and the pesticide use share
+by about 0.56 percentage points. Relative to
+the sample mean shares of 21.0\% and 44.2\%, these effects are
+sizeable --- roughly 3.6\% and 1.3\% of the respective means. The
+fertilizer response is especially large in relative terms, which
+is consistent with  evidence in the literature that higher
+local fertilizer prices increase forest loss in Africa by encouraging
+agricultural land expansion \citep{kassouri2024fertilizer}. Purchased seed and tractor use coefficients are small and statistically
+indistinguishable from zero.
+
+The null result for cultivated area supports the interpretation of the main result. The area coefficient of 2.02 hectares is statistically indistinguishable from zero, providing no evidence that better market access pushes households to expand onto new land, the extensive margin channel through which improved access could in principle raise rather than lower forest loss. The non-farm coefficient is also statistically insignificant, suggesting that household reallocation out of agriculture is unlikely to be the main channel, at least as measured by non-farm participation.
+
+To assess whether the input use results reflect a spurious association rather than a response to market access, I run a future treatment placebo check. Columns 2 and 3 of Appendix Table~\ref{tab:app_placebo_future_ma} regress district-wave fertilizer and pesticide use on subsequent changes in log market access, using the same district and wave fixed effects as in equation~\eqref{eq:mechanism}. Future market access improvements cannot affect input choices already observed in a survey wave. The placebo coefficients are statistically indistinguishable from zero, which supports the interpretation that the main input use results are not generated by such spurious relationships.
+
+Taken together, these results point more toward an intensification mechanism than a reallocation mechanism: better connected districts use more purchased inputs without cultivating more land and without systematically shifting out of agriculture. I interpret these results with two caveats. First, market access is not randomly assigned in equation~\eqref{eq:mechanism}. Road improvements that raise market access may also be correlated with unobserved changes in local commercialization, input distribution networks, agricultural extension, or non-farm labor demand, each of which could independently affect fertilizer use, cultivated area, and non-farm participation. I therefore use these regressions to assess whether household choices move in the direction implied by the proposed channels, rather than as a separate causal estimate. Second, the GSPS is designed as a household panel rather than a district-level panel, so the district--wave means used here are auxiliary measures of local production choices. This sampling variation mainly limits precision, which makes the positive fertilizer and pesticide results informative and suggests that the null results for cultivated area and non-farm participation should be read as limited evidence of those margins rather than as precisely estimated zeros.
+
+\inputtablewithlabel{../output/tables/tab_mechanism.tex}{tab:mechanisms}
+
+\subsection{Heterogeneity}
+\label{estimation_hetero}
+
+\subsubsection*{Agro-ecological Zone}
+
+Ghana's agro-ecological zones differ  in vegetation, agricultural potential,
+and proximity to urban markets. I therefore examine whether the forest saving
+effect of market access differs across the forest belt, transition zone, coastal
+savanna, and northern savanna.\footnote{I first assign each district to the
+ecological zone covering the largest share of its area, based on polygon overlap
+between district boundaries and Ghana's agro ecological zone map. I then aggregate
+the seven source zones into four broader groups: the forest belt combines wet
+evergreen, moist evergreen, and deciduous forest; the transition zone and coastal
+savanna are kept as separate groups; and northern savanna combines Guinea
+savanna and Sudan savanna. This grouping preserves the main forest savanna
+gradient.}
+
+I instrument the market access interactions with the distant-market-access
+instrument interacted with ecological zone dummies. The interacted first stage is
+strong: in the preferred weighted specification, the
+$F$-statistic is 552.5, as reported in column (2) of
+Table~\ref{tab:app_ecozone_first_stage}.
+
+Appendix Table~\ref{tab:app_ecozone_heterogeneity} reports the ecological zone
+heterogeneity results. Panel A reports the baseline estimates, and Panel B
+reports the control function estimates. In the preferred weighted
+control function specification, the market access effect in the forest belt is
+$-0.366$ (column~2). The transition zone and northern savanna effects are not
+statistically different from the forest belt effect. The coastal savanna is the
+main exception: the total effect is $-0.899$, roughly 2.5 times the forest belt
+estimate. These estimates point to the coastal savanna as the zone where the
+forest saving effect of market access is strongest.
+
+Appendix Table~\ref{tab:gsps_nonfarm_zone_mechanism} provides suggestive
+evidence on why the coastal savanna effect may be larger. Although the overall effect of market access on non-farm activity is insignificant in the whole sample, Panel A shows that
+average non-farm participation is slightly higher (and significant)  in the coastal savanna than in
+the forest belt, 38.6\% and 35.4\%, respectively. Panel B shows a sharper
+difference in the response to market access. The forest belt coefficient on log
+market access is small, at $0.030$, whereas the implied coastal savanna
+coefficient is $0.122$. The coastal savanna interaction is positive and
+statistically significant, suggesting that improved connectivity is associated
+with a stronger expansion of non-farm enterprise activity in the coastal savanna
+than in the forest belt.
+
+This interpretation is consistent with the spatial pattern documented by
+\citet{diao_magalhaes_silver_2019}. They show that proximity to larger cities in
+Ghana, especially in the more urbanized South, is associated with greater
+participation in non-agricultural livelihood activities. I use this evidence
+narrowly: not as evidence that farming households exit agriculture completely,
+but as support for the idea that city access expands non-farm opportunities
+available to agricultural households. The coastal savanna contains several of
+Ghana's main urban markets, including Accra, Tema, Cape Coast and Sekondi-Takoradi. Improved market access in this zone may therefore connect farming households not only to
+output and input markets, but also to denser demand for non-farm enterprise
+activity. This provides a plausible explanation for why the non-farm response to
+market access, and the associated forest saving effect, is strongest in the
+coastal savanna.
+
+
+\subsubsection*{Conservation Exposure}
+
+I next examine whether the forest saving effect of market access is stronger in
+districts with greater exposure to formal conservation institutions. If legal
+protection limits clearing, improved market access may reduce forest loss more
+in districts with larger reserve shares, because market access and formal
+protection could reinforce each other. Alternatively, the effect may be weaker
+in reserve heavy districts if forest reserves already restrict the land use
+margin through which market access affects forest loss. The reserve interaction
+therefore tests whether the main market access effect varies with formal protection.
+
+I measure conservation exposure using the pre-2001 share of district land
+covered by forest reserves. This measure captures the extent of land under legal
+forest protection before the road upgrade period in my panel begins, and is therefore
+predetermined with respect to later changes in market access and forest loss.
+The measure is available nationally, which makes it suitable for the district
+panel. Its limitation, however, is that it captures de jure protection rather than
+enforcement intensity.  I therefore interpret reserve coverage as exposure to formal
+protection, not as a direct measure of enforcement strength.
+
+Appendix Table~\ref{tab:app_reserve_heterogeneity} reports the results. In the
+preferred weighted control function specification, the market access effect at
+average reserve exposure is $-0.411$ (column~2). The interaction with reserve
+exposure is positive but statistically insignificant, so I find no clear
+evidence that the forest saving effect of market access varies systematically
+with  reserve exposure. The corresponding first-stage $F$-statistic is
+1029.9 (column~2 of Appendix Table~\ref{tab:app_reserve_first_stage}), and the
+interaction between the distant market access instrument and reserve exposure is
+small and statistically insignificant. Thus, the first-stage relationship
+between the instrument and market access does not vary meaningfully with reserve
+coverage.
+
+These estimates provide little evidence that the main result is driven by
+districts with greater formal reserve exposure. The forest saving effect of
+market access is similar across districts with different pre-2001 reserve
+shares. Because reserve share measures the legal extent of protection rather
+than enforcement intensity, this test does not rule out a role for enforcement
+in shaping forest loss. It does, however, suggest that pre-existing reserve
+coverage does not explain the market access effect.
+
+
